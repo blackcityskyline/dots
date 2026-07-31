@@ -1,0 +1,56 @@
+// input.kdl — было: hypr/config/input.lua
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            // kb_variant/kb_model/kb_rules были пустые в исходнике — не переносил.
+
+            // ВАЖНО: у niri нет понятия "любая клавиша как модификатор" —
+            // только реальные XKB-модификаторы (Ctrl/Shift/Alt/Super/Mod/
+            // ISO_Level3_Shift(=Mod5)/ISO_Level5_Shift). В исходном
+            // Hyprland-конфиге клавиша Menu использовалась как отдельный
+            // "четвёртый" модификатор (menuMod) для кучи биндов — Hyprland
+            // это позволяет как угодно, niri — нет, отсюда была ошибка
+            // "invalid modifier: Menu" при niri validate.
+            // Фикс: назначаем физическую клавишу Menu на XKB Level3 Shift
+            // через опцию lv3:menu_switch — тогда она реально становится
+            // модификатором Mod5, и Menu+X из старого конфига превращается
+            // в Mod5+X (я уже переименовал все Menu+ на Mod5+ в
+            // keybinds.kdl и noctalia-shell.kdl).
+            options "lv3:menu_switch"
+        }
+        numlock // numlock_by_default = true
+    }
+
+    touchpad {
+        tap                  // tap_to_click = true
+        dwt                  // disable_while_typing = true
+        drag-lock             // drag_lock = true
+        // tap_and_drag = true — в niri это `drag` (по умолчанию и так true,
+        // явно не выставляю).
+        // natural_scroll = false в исходнике — совпадает с дефолтом niri
+        // (natural-scroll выключен, если не написан), поэтому просто не пишу.
+        scroll-factor 0.4
+        accel-profile "flat"
+    }
+
+    mouse {
+        accel-profile "flat"
+        // sensitivity = 0 в Hyprland == accel-speed 0 в niri (дефолт), не пишу.
+        //
+        // ВАЖНО: в исходнике был per-device оверрайд именно для
+        // "logitech-m185-1" (scroll_factor 5.0). В niri пока НЕТ конфигурации
+        // отдельных устройств по имени — только по типу (touchpad/mouse/
+        // trackpoint/trackball), см. wiki Configuration:-Input ("Currently,
+        // there's no way to configure specific devices individually (but
+        // that is planned)"). Поставил scroll-factor здесь глобально для
+        // ВСЕХ мышей — если у тебя несколько мышей с разными ожиданиями,
+        // это может задеть остальные.
+        scroll-factor 5.0
+    }
+
+    focus-follows-mouse // follow_mouse = 1
+    // mouse_refocus=false и float_switch_override_focus=2 — специфика
+    // Hyprland-фокуса, аналога нет, не переносил.
+}

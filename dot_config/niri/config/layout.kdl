@@ -1,0 +1,53 @@
+// layout.kdl — было: hypr/config/appearance.lua
+
+// ---------------------------------------------------------------------------
+// LAYOUT  (было: config/appearance.lua — general/decoration/dwindle/master/scrolling)
+// ---------------------------------------------------------------------------
+// ВАЖНО про парадигму: dwindle/master/scrolling из Hyprland — это разные
+// движки тайлинга (бинарное дерево и т.п.). niri — не дерево, а один режим:
+// бесконечная горизонтальная лента колонок (как PaperWM). Секции dwindle{},
+// master{}, scrolling{} из appearance.lua переносить некуда — это не баг
+// порта, а смена парадигмы. Ближайшие рычаги ниже.
+
+layout {
+    gaps 6 // gaps_in=4 / gaps_out=6 в Hyprland — niri gaps один общий, без
+           // разделения на внутренние/внешние (есть трюк с отрицательными
+           // struts, если реально нужно разделить — см. wiki Layout, "inner
+           // vs outer gaps").
+
+    focus-ring {
+        off // border_size=0 в исходнике — визуальной рамки не было и там
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        on
+        softness 5       // range 5
+        spread 0
+        offset x=0 y=1
+        color "#000000e6" // rgba(0,0,0,0.90)
+    }
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    struts {
+        // top 0
+        // bottom 0
+    }
+}
+
+// active_opacity/inactive_opacity (0.95/0.90) и dim_inactive — в Hyprland это
+// была единственная визуальная индикация фокуса (т.к. border_size=0). Прямого
+// dim_inactive в niri нет, ближайшая замена — window-rule на is-active, см.
+// блок window-rule ниже. resize_on_border/extend_border_grab_area — тоже
+// нет аналога (у niri свой resize через Mod+ПКМ), не переносил.
+// dim_special/dim_around (для special workspace) — see ниже про scratchpad.

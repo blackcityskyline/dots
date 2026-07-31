@@ -1,0 +1,572 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": true,
+   "activate_on_single_click": true,
+   "wrap_navigation": true,
+   "escape_key_behavior": "",
+   "favicon_service": "google",
+   "global_shortcuts": {
+      "toggle": ""
+   },
+   "font": {
+      "rendering": "native",
+      "normal": {
+         "family": "Noto Sans"
+      }
+   },
+   "theme": {
+      "dark": {
+         "name": "noctalia",
+         "icon_theme": "Papirus"
+      }
+   },
+   "launcher_window": {
+      "rounding": 28,
+      "opacity": 0.8,
+      "client_side_decorations": {
+         "enabled": true,
+         "rounding": 12,
+         "border_width": 0,
+         "shadow_size": 14
+      },
+      "compact_mode": {
+         "enabled": true
+      },
+      "layer_shell": {
+         "enabled": true
+      },
+      "material": "blur"
+   },
+   "keybinds": {
+      "action.move-up": "control+shift+ARROWUP",
+      "toggle-action-panel": "control+B"
+   },
+   "favorites": [
+      "applications:thunar",
+      "applications:io.elementary.files",
+      "@botkooper/power-profile:power-profile",
+      "@Gelei/store.vicinae.bluetooth:devices",
+      "@dagimg-dot/store.vicinae.wifi-commander:manage-saved-networks",
+      "@Keyruu/store.raycast.zen-browser:new-tab",
+      "@brpaz/store.vicinae.brotab:tabs-list",
+      "applications:zen",
+      "@c4n4m1/store.vicinae.zoxide-recent-directories:recent-directories",
+      "@leonkohli/store.vicinae.process-manager:processes",
+      "@thomas/store.raycast.downloads-manager:show-latest-download",
+      "shortcuts:sct-fd6b606fb887",
+      "applications:hiddify",
+      "system:run",
+      "applications:foot",
+      "applications:kitty",
+      "applications:youtube-music",
+      "clipboard:history"
+   ],
+   "providers": {
+      "@Gelei/store.vicinae.bluetooth": {
+         "entrypoints": {
+            "bluetooth-off": {
+               "alias": "bt off"
+            },
+            "bluetooth-on": {
+               "alias": "bt on"
+            },
+            "devices": {
+               "alias": "bt"
+            },
+            "scan": {
+               "alias": "bt scan"
+            }
+         }
+      },
+      "@Keyruu/store.raycast.zen-browser": {
+         "preferences": {
+            "aiSearchHistoryLimitResults": "50",
+            "limitResults": "50",
+            "newTabShortcut": "command t",
+            "profileDirectorySuffix": "~/.zen",
+            "searchEngine": "DuckDuckGo",
+            "profilesDirectory": "/home/black/.zen/1pstlpwy.black"
+         },
+         "entrypoints": {
+            "new-tab": {
+               "alias": "g"
+            }
+         }
+      },
+      "@asubbotin/store.raycast.shell": {
+         "preferences": {
+            "arguments_terminal": false,
+            "arguments_terminal_type": "kitty"
+         },
+         "entrypoints": {
+            "index": {
+               "alias": "sh"
+            }
+         }
+      },
+      "@aurelleb/store.vicinae.wallhaven": {
+         "entrypoints": {
+            "downloaded-wallpapers": {
+               "alias": "whd"
+            },
+            "search-wallpapers": {
+               "alias": "whs"
+            }
+         }
+      },
+      "@botkooper/power-tuner": {
+         "preferences": {
+            "backend": "tlpctl"
+         }
+      },
+      "@brpaz/store.vicinae.brotab": {
+         "preferences": {
+            "brotabPath": "/home/black/.local/bin/brotab"
+         },
+         "entrypoints": {
+            "tabs-list": {
+               "alias": "t"
+            }
+         }
+      },
+      "@c4n4m1/store.vicinae.zoxide-recent-directories": {
+         "preferences": {
+            "application": "nautilus"
+         },
+         "entrypoints": {
+            "recent-directories": {
+               "alias": "cd"
+            }
+         }
+      },
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         },
+         "entrypoints": {
+            "manage-saved-networks": {
+               "alias": "nw wifi sn"
+            },
+            "restart-wifi": {
+               "alias": "nw wifi rs"
+            },
+            "scan-wifi": {
+               "alias": "nw wifi sc"
+            },
+            "toggle-wifi-off": {
+               "alias": "nw wifi off"
+            },
+            "toggle-wifi-on": {
+               "alias": "nw wifi on"
+            }
+         }
+      },
+      "@gebeto/store.raycast.translate": {
+         "entrypoints": {
+            "instant-translate-copy": {
+               "enabled": false
+            },
+            "instant-translate-paste": {
+               "enabled": false
+            },
+            "instant-translate-view": {
+               "enabled": false
+            },
+            "translate-form": {
+               "enabled": false
+            }
+         }
+      },
+      "@jomifepe/store.raycast.bitwarden": {
+         "preferences": {
+            "fetchFavicons": true,
+            "repromptIgnoreDuration": "-1",
+            "serverUrl": "",
+            "shouldCacheVaultItems": true,
+            "syncOnLaunch": true,
+            "windowActionOnCopy": "close",
+            "cliPath": "/usr/bin/bw"
+         },
+         "entrypoints": {
+            "authenticator": {
+               "alias": "bwa"
+            },
+            "create-folder": {
+               "alias": "bwcf"
+            },
+            "create-login": {
+               "alias": "bwcl"
+            },
+            "create-send": {
+               "alias": "bws"
+            },
+            "generate-password": {
+               "alias": "bwg"
+            },
+            "generate-password-quick": {
+               "alias": "bwgq"
+            },
+            "lock-vault": {
+               "alias": "bwl"
+            },
+            "logout-vault": {
+               "alias": "bwlo"
+            },
+            "receive-send": {
+               "alias": "bwrs"
+            },
+            "search": {
+               "alias": "bws"
+            },
+            "search-sends": {
+               "alias": "bwss"
+            }
+         }
+      },
+      "@local/ytmusic": {
+         "preferences": {
+            "headers_path": "~/.config/ytmusicapi/headers.json",
+            "mpv_extra_args": "",
+            "mpv_mode": "audio_only",
+            "use_config": true,
+            "ytdlp_extra_args": ""
+         },
+         "entrypoints": {
+            "index": {
+               "alias": "mus"
+            }
+         }
+      },
+      "@nikbpetrov/store.vicinae.it-tools": {
+         "entrypoints": {
+            "it-tools-command": {
+               "enabled": false
+            }
+         }
+      },
+      "@ozer-01/store.vicinae.aria2-manager": {
+         "entrypoints": {
+            "index": {
+               "alias": "ar"
+            },
+            "quick-add": {
+               "alias": "qar"
+            }
+         }
+      },
+      "@sameoldlab/store.vicinae.fuzzy-files": {
+         "entrypoints": {
+            "find": {
+               "alias": "fzf"
+            }
+         }
+      },
+      "@thomas/store.raycast.downloads-manager": {
+         "entrypoints": {
+            "show-latest-download": {
+               "alias": "down"
+            }
+         }
+      },
+      "@thomaslombart/store.raycast.github": {
+         "preferences": {
+            "defaultSearchTerms": "author:@me",
+            "includeTeamReviewRequests": true,
+            "isOpenInBrowser": false,
+            "repositoryCloneProtocol": "https",
+            "repositoryFilterMode": "all"
+         },
+         "entrypoints": {
+            "create-issue": {
+               "enabled": false
+            },
+            "my-issues": {
+               "alias": "ghi",
+               "preferences": {
+                  "showAssigned": true,
+                  "showCreated": true,
+                  "showMentioned": true,
+                  "showRecentlyClosed": true
+               }
+            },
+            "my-pull-requests": {
+               "alias": "ghpr"
+            },
+            "my-starred-repositories": {
+               "alias": "ghs stars"
+            },
+            "notifications": {
+               "alias": "ghn"
+            },
+            "search-discussions": {
+               "enabled": true
+            },
+            "workflow-runs": {
+               "enabled": false
+            }
+         }
+      },
+      "@vimtor/store.raycast.video-downloader": {
+         "preferences": {
+            "autoLoadUrlFromClipboard": false,
+            "autoLoadUrlFromSelectedText": false,
+            "cookiesFromBrowser": "brave",
+            "downloadPath": "~/Downloads",
+            "enableBrowserExtensionSupport": false,
+            "forceIpv4": false,
+            "homebrewPath": "/opt/homebrew/bin/brew"
+         }
+      },
+      "applications": {
+         "preferences": {
+            "defaultAction": "launch",
+            "paths": [
+               "/home/black/.local/share/applications",
+               "/usr/local/share/applications",
+               "/usr/share/applications"
+            ]
+         },
+         "entrypoints": {
+            "alacritty": {
+               "alias": "ala"
+            },
+            "bitwarden": {
+               "alias": "bw"
+            },
+            "btop": {
+               "alias": "top"
+            },
+            "com.github.th-ch.youtube-music": {
+               "alias": "pear"
+            },
+            "com.github.wwmm.easyeffects": {
+               "alias": "ee"
+            },
+            "foot": {
+               "alias": "foo"
+            },
+            "helium": {
+               "alias": "heli"
+            },
+            "io.elementary.files": {
+               "alias": "fm"
+            },
+            "kitty": {
+               "alias": "ki"
+            },
+            "nemo": {
+               "alias": "fm"
+            },
+            "noctalia-dnd": {
+               "alias": "dnd"
+            },
+            "nvim": {
+               "alias": "nv"
+            },
+            "nwg-look": {
+               "alias": "gtk"
+            },
+            "org.gnome.Nautilus": {
+               "alias": "nautilus"
+            },
+            "org.moson.pacseek": {
+               "alias": "pac"
+            },
+            "org.pulseaudio.pavucontrol": {
+               "alias": "pavu"
+            },
+            "pcmanfm": {
+               "alias": "pcmanfm"
+            },
+            "qt5ct": {
+               "alias": "qt5ct"
+            },
+            "qt6ct": {
+               "alias": "qt6ct"
+            },
+            "thunar": {
+               "alias": "fm"
+            },
+            "wallhaven": {
+               "alias": "whn"
+            },
+            "wiremix": {
+               "alias": "wm"
+            },
+            "youtube-music": {
+               "alias": "ytm"
+            },
+            "zen": {
+               "alias": "z"
+            }
+         }
+      },
+      "browser-extension": {
+         "entrypoints": {
+            "shortcut-active-tab": {
+               "alias": "sc"
+            }
+         }
+      },
+      "clipboard": {
+         "preferences": {
+            "encryption": false,
+            "eraseOnStartup": false,
+            "ignorePasswords": false,
+            "monitoring": true
+         },
+         "entrypoints": {
+            "history": {
+               "alias": "c"
+            }
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "documentation": {
+               "enabled": false
+            },
+            "sponsor": {
+               "enabled": false
+            }
+         }
+      },
+      "files": {
+         "preferences": {
+            "autoIndexing": false,
+            "excludedIndexingPaths": [],
+            "indexingPaths": [
+               "/home/black"
+            ]
+         },
+         "entrypoints": {
+            "search": {
+               "alias": "fd"
+            }
+         }
+      },
+      "scripts": {
+         "enabled": true,
+         "preferences": {
+            "customDirs": [
+               "/home/black/git/personal/twtv",
+               "/home/black/bin/noctalia",
+               "/home/black/bin/hypr"
+            ]
+         },
+         "entrypoints": {
+            "archupdate": {
+               "alias": "upd"
+            },
+            "archupdate-wrapper": {
+               "alias": "upd"
+            },
+            "hyprbars": {
+               "alias": "bars"
+            },
+            "hyprdscanout": {
+               "alias": "dscanout"
+            },
+            "hyprvisuals": {
+               "alias": "visuals"
+            },
+            "noctalia-caffeine": {
+               "alias": "cf"
+            },
+            "noctalia-color-picker": {
+               "alias": "color cpick"
+            },
+            "noctalia-control": {
+               "alias": "cc"
+            },
+            "noctalia-dnd": {
+               "alias": "dnd"
+            },
+            "noctalia-nightshift": {
+               "alias": "ns"
+            },
+            "noctalia-screenshot-reg": {
+               "alias": "reg"
+            },
+            "noctalia-settings": {
+               "alias": "nocts"
+            }
+         }
+      },
+      "shortcuts": {
+         "entrypoints": {
+            "sct-2aae8029f3b6": {
+               "alias": "ytm"
+            },
+            "sct-32d8a798e330": {
+               "alias": "d"
+            },
+            "sct-5ebaf4f6babf": {
+               "alias": "tj"
+            },
+            "sct-6662f074fd4b": {
+               "alias": "eur"
+            },
+            "sct-6cb2c15c7b31": {
+               "alias": "g"
+            },
+            "sct-795deaa204d4": {
+               "alias": "cl"
+            },
+            "sct-7d7f67ce4b0e": {
+               "alias": "wh"
+            },
+            "sct-88bbeba1f858": {
+               "alias": "gh"
+            },
+            "sct-8dd06df68d35": {
+               "alias": "red"
+            },
+            "sct-94911192effb": {
+               "alias": "ds"
+            },
+            "sct-bd7cfc8e3efd": {
+               "alias": "ytw"
+            },
+            "sct-db554f6a6346": {
+               "alias": "gpt"
+            },
+            "sct-e089c98c6f03": {
+               "alias": "gm"
+            },
+            "sct-e137c38422aa": {
+               "alias": "gbp"
+            },
+            "sct-fd6b606fb887": {
+               "alias": "ytw"
+            }
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "keyDelay": "2",
+            "layout": "us",
+            "prePasteDelay": "0",
+            "undo": true
+         }
+      },
+      "wm": {
+         "entrypoints": {
+            "switch-windows": {
+               "alias": "w"
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,29 @@
+// spawn.kdl — было: hypr/config/execs.lua
+
+// ---------------------------------------------------------------------------
+// АВТОЗАПУСК  (было: config/execs.lua)
+// ---------------------------------------------------------------------------
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "DISPLAY"
+spawn-at-startup "/usr/lib/oo7-daemon"
+
+// spawn-sh-at-startup "$HOME/bin/others/bt_autoconnect.sh"
+spawn-sh-at-startup "$HOME/bin/others/qcyfixauto"
+spawn-sh-at-startup "$HOME/bin/hypr/hyprxkb"
+spawn-at-startup "python3" "$HOME/.config/niri/scripts/niri_tile_to_n.py"
+
+spawn-at-startup "noctalia"
+spawn-at-startup "hypridle" // использует ext-idle-notify-v1 — протокол
+                             // общий, не завязан на Hyprland, должен работать.
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+spawn-at-startup "vicinae" "server"
+
+// spawn-sh-at-startup "sleep 10 && $HOME/apps/sendtompv/install.sh"
+spawn-sh-at-startup "$HOME/dev/me/twtv/twtv-notify"
+spawn-sh-at-startup "$HOME/bin/others/greeting daemon"
+
+// НЕ переносил:
+//   hyprpm reload -n   — Hyprland plugin manager, под niri бессмысленен.
+//   hyprvisuals        — шейдерный тул, завязан на Hyprland-специфичный
+//                         механизм подгрузки шейдеров, аналога нет
+//                         (у niri свои custom-shader анимации, но это другой
+//                         формат, отдельная тема если понадобится).

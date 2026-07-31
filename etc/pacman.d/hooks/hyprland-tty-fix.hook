@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = hyprland*
+
+[Action]
+Description = Redirecting Hyprland session output to log file...
+When = PostTransaction
+Exec = /usr/bin/sed -i "s|^Exec=.*|Exec=sh -c 'exec /usr/bin/start-hyprland > /tmp/hyprland-session.log 2>\&1'|" /usr/share/wayland-sessions/hyprland.desktop

@@ -1,0 +1,11 @@
+set window-title-basename "true"
+set selection-clipboard "clipboard"
+
+#
+# Startup options
+#
+set adjust-open width
+set recolor true
+
+include noctaliarc
+

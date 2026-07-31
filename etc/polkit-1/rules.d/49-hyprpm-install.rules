@@ -1,0 +1,7 @@
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/bin/install" &&
+        subject.user == "black") {
+        return polkit.Result.YES;
+    }
+});

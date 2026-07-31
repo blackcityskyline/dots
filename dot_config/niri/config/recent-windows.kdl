@@ -1,0 +1,20 @@
+// recent-windows.kdl — прямого аналога в hypr/ не было (gloview.alttab
+// жил внутри plugins.lua). Нативный Alt-Tab niri вынесен в отдельную секцию
+// конфига, поэтому и модуль отдельный.
+
+// ---------------------------------------------------------------------------
+// RECENT WINDOWS (Alt-Tab)  — нативная замена gloview.alttab/alttabback
+// ---------------------------------------------------------------------------
+// В исходнике было ДВА разных alt-tab: Alt+Tab (голый Hyprland cycle_next,
+// без превью) и SUPER+Tab (gloview, с превью, commit по отпусканию Super).
+// Родной свитчер niri (с 25.11) визуальный, с живыми превью, и работает
+// ровно как gloview: держишь модификатор — листаешь, отпустил — коммит.
+// Свёл оба старых бинда в один нативный механизм.
+recent-windows {
+    binds {
+        Alt+Tab { next-window; }
+        Alt+Shift+Tab { previous-window; }
+        Mod+Tab { next-window; }
+        Mod+Shift+Tab { previous-window; }
+    }
+}

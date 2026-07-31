@@ -1,0 +1,27 @@
+// noctalia-shell.kdl — было: hypr/config/noctalia-shell.lua
+// (хоткеи Noctalia-шелла и vicinae; niri сливает несколько binds{}
+// секций из разных include-файлов в одну, конфликтов по клавишам с
+// keybinds.kdl нет — проверено)
+
+binds {
+    // --- Noctalia shell ---
+    Mod+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+N { spawn-sh "noctalia msg nightlight-toggle"; }
+    Mod+Ctrl+W { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
+    Mod5+M { spawn-sh "noctalia msg settings-open"; }
+    Mod5+K { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod5+I { spawn-sh "$HOME/bin/noctalia/autohide-bar botbar toggle"; }
+    Mod5+O { spawn-sh "$HOME/bin/noctalia/autohide-bar topbar toggle"; }
+    Mod5+P { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod5+Period { spawn-sh "snappy-switcher next --mod menu"; }
+    MouseForward { spawn-sh "noctalia msg panel-toggle launcher"; } // было mouse:274
+
+    // --- Vicinae ---
+    Mod+D { spawn-sh "vicinae toggle"; }
+    Mod+R { spawn-sh "vicinae 'vicinae://launch/@brpaz/store.vicinae.brotab/tabs-list'"; }
+    Mod+C { spawn-sh "vicinae 'vicinae://launch/clipboard/history?toggle=true'"; }
+    Mod+G { spawn-sh "vicinae 'vicinae://launch/@Keyruu/store.raycast.zen-browser/new-tab'"; }
+    Mod+Ctrl+E { spawn-sh "vicinae 'vicinae://launch/@thomas/store.raycast.downloads-manager/show-latest-download'"; }
+    Mod5+L { spawn-sh "vicinae toggle"; }
+    Mod5+Slash { spawn-sh "vicinae 'vicinae://launch/clipboard/history?toggle=true'"; }
+}

@@ -1,0 +1,37 @@
+// environment.kdl — было: hypr/config/env.lua
+
+// ---------------------------------------------------------------------------
+// ENVIRONMENT  (было: config/env.lua)
+// ---------------------------------------------------------------------------
+environment {
+    HYPRCURSOR_THEME null // уже не Hyprland — курсор ниже через cursor{}
+    XCURSOR_SIZE null
+
+    LIBVA_DRIVER_NAME "i965"
+    LIBVA_DRIVERS_PATH "/usr/lib/dri"
+    VDPAU_DRIVER "va_gl"
+    WLR_NO_HARDWARE_CURSORS "1"
+    WLR_DRM_DEVICES "/dev/dri/card2"
+    VK_ICD_FILENAMES "/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json"
+    __EGL_VENDOR_LIBRARY_FILENAMES "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+
+    QT_QPA_PLATFORM "wayland"
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+    QT_LOGGING_RULES "qt.scenegraph.general=false"
+    GTK_THEME "adw-gtk3"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+
+    ELECTRON_USE_VAAPI "1"
+    ELECTRON_USE_WAYLAND "1"
+    ELECTRON_USE_GL_DRIVER "egl"
+    ELECTRON_DISABLE_GPU "0"
+    ELECTRON_FORCE_GPU "1"
+
+    __GL_SYNC_TO_VBLANK "1"
+    WLR_DRM_NO_ATOMIC "1"
+}
+
+cursor {
+    xcursor-theme "tahoe-cursors"
+    xcursor-size 10
+}

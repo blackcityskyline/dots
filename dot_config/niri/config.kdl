@@ -1,0 +1,45 @@
+// ===========================================================================
+// config.kdl — точка входа niri, аналог hypr/hyprland.lua
+// ===========================================================================
+// Разложено по тем же смысловым кускам, что было в hypr/config/*.lua —
+// для удобства сравнения ниже у каждого include написано, что было раньше.
+//
+// Порядок include важен для настроек, которые сливаются (layout, binds
+// и т.д.) — более поздний include может переопределить значение из более
+// раннего. Здесь порядок конфликтов не создаёт, но сохранён близко к
+// исходному порядку require() в hyprland.lua на всякий случай.
+//
+// Проверка: niri validate
+// ===========================================================================
+
+include "config/output.kdl"        // было: config/monitors.lua
+include "config/environment.kdl"   // было: config/env.lua
+include "config/spawn.kdl"         // было: config/execs.lua
+
+// config/variables.lua не переносил отдельным файлом — в KDL нет
+// переменных/констант в духе `local vars = require(...)`. Пути и команды
+// прописаны буквально в spawn.kdl / keybinds.kdl / noctalia-shell.kdl.
+
+// animations/horizontal.lua не переносил — у niri своя, принципиально
+// другая система анимаций (пружины + опционально свои GLSL-шейдеры, не
+// bezier-кривые как в Hyprland). Дефолтные анимации niri вполне приличные;
+// если понадобится тонкая настройка — отдельная большая тема, см.
+// https://github.com/niri-wm/niri/wiki/Configuration:-Animations
+
+include "config/layout.kdl"        // было: config/appearance.lua
+include "config/window-rules.kdl"  // было: config/windows.lua
+include "config/layer-rules.kdl"   // было: config/layers.lua
+include "config/workspaces.kdl"    // было: config/workspaces.lua
+
+include "config/overview.kdl"      // было: config/plugins.lua
+include "config/plugins.kdl"       // внешние niri-инструменты (аналог plugins.lua
+                                    // по духу, не по механике — см. сам файл)
+include "config/recent-windows.kdl" // нативный Alt-Tab (замена gloview.alttab)
+
+include "config/keybinds.kdl"      // было: config/keybinds.lua
+include "config/gestures.kdl"      // было: config/gestures.lua (+ switch-events)
+include "config/input.kdl"         // было: config/input.lua
+include "config/misc.kdl"          // было: config/misc.lua
+include "config/noctalia-shell.kdl" // было: config/noctalia-shell.lua
+
+include "noctalia.kdl"

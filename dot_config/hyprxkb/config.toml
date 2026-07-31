@@ -1,0 +1,89 @@
+# hyprxkb — keyboard layout switcher for Hyprland
+# ~/.config/hyprxkb/config.toml
+#
+# Run `hyprxkb init` to (re)create this file.
+# Run `hyprctl devices` to find your keyboard device name.
+
+# ── Keyboard ──────────────────────────────────────────────────────────────────
+[keyboard]
+# Device name as shown by `hyprctl devices` (case-sensitive).
+# Use "all" to switch every keyboard Hyprland knows about simultaneously —
+# useful when you have keyd or other virtual keyboards alongside the physical one.
+device  = "keyd-virtual-keyboard"
+
+# Layout rotation order — use XKB identifiers (us, ru, de, gb, fr, …).
+# `hyprxkb switch` and hotkey cycle through these in order.
+layouts = ["us", "ru"]
+
+# ── Hotkey ────────────────────────────────────────────────────────────────────
+[hotkey]
+# Modifier: Super | Alt | Ctrl | Shift
+modifier = "Super"
+# Key:      Space | Tab | Grave | Minus | Equal | F1–F12 | Left | Right | …
+key      = "Space"
+
+# ── Labels ────────────────────────────────────────────────────────────────────
+# Human-readable names shown in notifications and `hyprxkb status`.
+# Keys must be XKB layout identifiers matching keyboard.layouts above.
+[labels]
+us = "🇺🇸 English"
+ru = "🇷🇺 Russian"
+
+# ── Notifications ─────────────────────────────────────────────────────────────
+[notify]
+# backend: none | swayosd | notify-send | quickshell
+backend    = "none"
+timeout_ms = 2000
+icon       = "input-keyboard-symbolic"
+
+# Instantly refresh waybar after every layout switch.
+# Set the signal number matching your waybar module's "signal" field.
+# waybar_signal = 8
+
+# QuickShell IPC socket (only used when backend = "quickshell").
+# Defaults to $XDG_RUNTIME_DIR/quickshell.sock
+# quickshell_socket = "/run/user/1000/quickshell.sock"
+
+# ── CapsLock ──────────────────────────────────────────────────────────────────
+[capslock]
+# Monitor /sys/class/leds/ and send a notification on CapsLock state change.
+enabled = true
+poll_ms = 150
+
+# ── General ───────────────────────────────────────────────────────────────────
+[general]
+# File used to persist the active layout across restarts.
+state_file = "/tmp/hyprxkb-state"
+
+# Minimum delay (ms) between automatic switches triggered by window focus.
+# Prevents flickering when focus changes rapidly. Does not affect hotkey.
+switch_delay_ms = 100
+
+# Remember the last layout per app and restore it on focus (like Windows IME).
+per_window_memory = false
+
+# How often (ms) to re-read the real compositor layout and sync our state.
+# Keeps us correct when another tool changes the layout externally.
+sync_interval_ms = 5000
+
+# ── Force-layout rules ────────────────────────────────────────────────────────
+# Force a specific layout when matching windows or layer surfaces are active.
+# Rules are evaluated top-to-bottom; the first match wins.
+# App patterns support * (any sequence) and ? (any single char) wildcards.
+# Matching is case-insensitive.
+
+[[force_layout.rules]]
+layout = "us"
+# Terminal emulators and TUI apps — always English
+apps = [
+    "alacritty", "foot", "kitty", "wezterm", "dev.noctalia.*",
+    "nvim", "vim", "btop", "htop", "mpv", "org.gnome.Nautilus",
+    "pcmanfm", "nemo"
+]
+# Launcher layer surfaces
+layers         = ["rofi", "wofi"]
+layer_contains = ["launcher", "runner", "vicinae"]
+
+# [[force_layout.rules]]
+# layout = "ru"
+# apps   = ["discord", "org.telegram.*"]

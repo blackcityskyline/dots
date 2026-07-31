@@ -1,0 +1,35 @@
+# greeting.toml — all fields are optional, remove any line to use the default
+
+[cache]
+show_cooldown   = 14400  # seconds between greeting displays (0 = always show)
+update_interval = 3600  # seconds between daemon refreshes
+# dir = "/home/user/.cache/greeting"
+
+[display]
+date_format = "%b %d, %a"
+time_format = "%H:%M"
+# Language for time-of-day words.
+# Supported: en de fr es pt it nl pl ru uk cs sk hr sr sl bg ro
+#            sv nb nn da fi is lt lv el hu tr be ca
+lang = "en"
+
+[colors]
+enabled = true   # set to false to disable all ANSI colors
+
+[templates]
+# Available variables: {user} {time_of_day} {date} {time} {updates} {errors}
+# Color tags:          {c_green} {c_yellow} {c_purple} {c_red} {c_reset} {c_bold} {c_dim}
+
+greeting     = "Welcome, {c_green}{user}{c_reset}. Good {c_purple}{time_of_day}{c_reset}. {c_yellow}{date}{c_reset} {c_green}{time}{c_reset}"
+updates_none = "Fresh as ever — {c_purple}no updates{c_reset}"
+updates_some = "A fresh batch — {c_green}{updates} updates{c_reset}"
+errors_none  = "Errors: {c_green}{errors}{c_reset}"
+errors_some  = "Errors: {c_red}{errors}{c_reset}"
+
+# Uncomment to replace updates + errors lines with a single custom line:
+# status_line = "{c_dim}upd:{c_reset} {updates}  {c_dim}err:{c_reset} {errors}"
+
+[updates]
+# Package manager: pacman | apt | dnf | brew | zypper | flatpak | nix | custom
+manager = "pacman"
+# command = "my-cmd | wc -l"   # used when manager = "custom"

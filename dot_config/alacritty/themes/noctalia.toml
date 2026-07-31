@@ -1,0 +1,68 @@
+[colors.primary]
+background = '#0e1514'
+foreground = '#dde4e2'
+
+[colors.cursor]
+text = '#0e1514'
+cursor = '#dde4e2'
+
+[colors.vi_mode_cursor]
+text = '#0e1514'
+cursor = '#80d5cf'
+
+[colors.search.matches]
+foreground = '#3f4948'
+background = '#b0c9e7'
+
+[colors.search.focused_match]
+foreground = '#3f4948'
+background = '#80d5cf'
+
+[colors.footer_bar]
+foreground = '#3f4948'
+background = '#dde4e2'
+
+[colors.hints.start]
+foreground = '#3f4948'
+background = '#b0ccc9'
+
+[colors.hints.end]
+foreground = '#3f4948'
+background = '#b0ccc9'
+
+[colors.selection]
+text = '#bec9c7'
+background = '#3f4948'
+
+
+[colors.normal]
+black   = '#3f4948'
+red     = '#ffb4ab'
+green   = '#80d5cf'
+yellow  = '#b0ccc9'
+blue    = '#b0c9e7'
+magenta = '#80d5cf'
+cyan    = '#b0ccc9'
+white   = '#dde4e2'
+
+
+[colors.bright]
+black   = '#889391'
+red     = '#ffb4ab'
+green   = '#80d5cf'
+yellow  = '#b0ccc9'
+blue    = '#b0c9e7'
+magenta = '#80d5cf'
+cyan    = '#b0ccc9'
+white   = '#dde4e2'
+
+
+[colors.dim]
+black   = '#3f4948'
+red     = '#ffb4ab'
+green   = '#80d5cf'
+yellow  = '#b0ccc9'
+blue    = '#b0c9e7'
+magenta = '#80d5cf'
+cyan    = '#b0ccc9'
+white   = '#dde4e2'

@@ -1,0 +1,61 @@
+# Safe example actions: these commands only show notifications.
+# Replace them with the volume, brightness, media, and workspace commands used by your desktop.
+
+device = "auto"
+edge_width = 0.04
+tap_min_duration_ms = 150
+swipe_min_distance = 0.04
+
+[[sliders]]
+zone = "left"
+step = 0.02
+up = ["brightnessctl", "set", "1%+"]
+down = ["brightnessctl", "set", "1%-"]
+
+[[sliders]]
+zone = "right"
+step = 0.02
+up = ["wpctl", "set-volume", "@DEFAULT_SINK@", "1%+"]
+down = ["wpctl", "set-volume", "@DEFAULT_SINK@", "1%-"]
+
+[[gestures]]
+zone = "top"
+direction = "left"
+action = ["vicinae", "vicinae://launch/@brpaz/store.vicinae.brotab/tabs-list"]
+
+[[gestures]]
+zone = "bottom"
+direction = "left"
+action = ["audioctl", "sink-next"]
+
+[[gestures]]
+zone = "top"
+direction = "right"
+action = ["hyprctl", "eval", "hl.plugin.gloview.alttab()"]
+
+[[gestures]]
+zone = "bottom"
+direction = "right"
+action = ["hyprctl", "eval", "hl.plugin.gloview.toggle()"]
+
+[[gestures]]
+zone = "top"
+direction = "tap"
+action = ["noctalia", "msg", "panel-toggle", "launcher"]
+
+[[gestures]]
+zone = "bottom"
+direction = "tap"
+action = ["noctalia", "msg", "panel-toggle", "control-center"]
+
+[[gestures]]
+zone = "left"
+direction = "tap"
+action = ["noctalia", "msg", "screenshot-region" ]
+
+
+# [[gestures]]
+# zone = "right"
+# direction = "tap"
+# action = ["vicinae", "toggle"]
+

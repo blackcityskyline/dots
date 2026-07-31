@@ -1,0 +1,26 @@
+[user]
+	name = koyaa
+	email = koyaanisqatsx8o3@gmail.com
+[core]
+	editor = nvim
+[color]
+	ui = auto
+[init]
+	defaultBranch = main
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	dark = true
+
+[merge]
+	conflictStyle = zdiff3

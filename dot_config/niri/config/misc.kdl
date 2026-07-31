@@ -1,0 +1,25 @@
+// misc.kdl — было: hypr/config/misc.lua
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// "Как убрать рамки" — border/focus-ring уже выключены в layout.kdl
+// (border_size=0 у тебя и в Hyprland-конфиге не было видимой рамки).
+// Но есть второй источник рамки/полоски — CSD (client-side decorations),
+// которые рисует само приложение (GTK-хедербар и т.п.), а не композитор.
+// Этого border{off}/focus-ring{off} не касаются вообще — это чужой рендер.
+// prefer-no-csd просит приложения не рисовать свои декорации (кто умеет —
+// послушается; принудительно потребовавших CSD клиентов не трогает).
+// Заодно это условие для корректной отрисовки geometry-corner-radius
+// (скругление) из window-rules.kdl — без него скругление криво работает
+// на полупрозрачных окнах.
+prefer-no-csd
+
+debug {
+    // Позволяет Noctalia активировать окна/уведомления без "живого" serial —
+    // рекомендация из официальных доков Noctalia под niri.
+    honor-xdg-activation-with-invalid-serial
+}

@@ -1,0 +1,11 @@
+black ALL=(ALL) NOPASSWD: /usr/bin/reboot
+black ALL=(ALL) NOPASSWD: /usr/bin/poweroff
+black ALL=(ALL) NOPASSWD: /usr/bin/install
+black ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/devices/system/cpu/intel_pstate/no_turbo
+black ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/devices/system/cpu/cpufreq/boost
+black ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+black ALL=(ALL) NOPASSWD: /usr/bin/tlp power-saver
+black ALL=(ALL) NOPASSWD: /usr/bin/tlp performance
+black ALL=(ALL) NOPASSWD: /usr/bin/tlp balanced
+black ALL=(ALL) NOPASSWD: /usr/bin/plymouth quit
+Defaults    env_keep += "SYSTEMD_EDITOR"

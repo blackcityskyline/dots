@@ -1,0 +1,163 @@
+// window-rules.kdl — было: hypr/config/windows.lua
+
+// ---------------------------------------------------------------------------
+// WINDOW RULES  (было: config/windows.lua)
+// ---------------------------------------------------------------------------
+
+window-rule {
+    open-maximized-to-edges true
+}
+
+// Плавающие окна (пункты ниже с open-floating true) это правило не трогает —
+// у них своя логика размера через default-column-width/default-window-height,
+// эти конкретные оверрайды по-прежнему главнее для конкретных приложений.
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    variable-refresh-rate true
+    background-effect {
+        blur false
+        xray false
+    }
+}
+
+// Замена active_opacity/inactive_opacity/dim_inactive — единственный способ
+// в niri отличить активное окно от неактивных через прозрачность.
+window-rule {
+    match is-active=true
+    opacity 0.95
+}
+window-rule {
+    match is-active=false
+    opacity 0.90
+}
+
+// Если понадобится XWayland вообще — не забудь настроить xwayland-satellite.
+
+// Браузеры — без блюра, чуть прозрачные
+window-rule {
+    match app-id=r#"^(zen|brave|firefox|helium)$"#
+    variable-refresh-rate true
+    opacity 0.95
+    background-effect { blur true; }
+}
+
+window-rule {
+    match app-id=r#"^(foot|kitty|alacritty)$"#
+    background-effect { blur true; }
+}
+
+// Файловые менеджеры
+window-rule {
+    match app-id=r#"^(org\.gnome\.Nautilus|pcmanfm|nemo)$"#
+    opacity 0.8
+    background-effect { blur true; }
+}
+
+// Системные панели
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|qt5ct|qt6ct)$"#
+    open-floating true
+    default-floating-position x=230 y=85 relative-to="top-left"
+    default-column-width { fixed 900; }
+    default-window-height { fixed 550; }
+    opacity 0.85
+    open-focused true
+    background-effect { blur true; }
+}
+
+// Окно настроек Noctalia — размер и позиционирование по официальной
+// рекомендации Noctalia для niri (app-id как в их доке, точнее, чем
+// исходный ".*dev.noctalia.*").
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Сеть / Bluetooth
+window-rule {
+    match app-id=r#"^(com\.network\.manager|com\.ezratweaver\.AdwBluetooth)$"#
+    open-floating true
+    default-floating-position x=100 y=200 relative-to="top-left"
+    default-column-width { fixed 400; }
+    default-window-height { fixed 330; }
+    background-effect { blur true; }
+}
+
+// Мессенджеры (в Hyprland были float=false + center=true — у niri тайловое
+// окно программно "отцентровать" правилом нельзя, только руками через
+// Mod+C center-column, см. binds)
+window-rule {
+    match app-id=r#"^(discord|org\.telegram\.desktop)$"#
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 750; }
+    background-effect { blur true; }
+}
+
+// Просмотрщики медиа
+window-rule {
+    match app-id=r#"^(eog|gwenview|feh|imv)$"#
+    match title="^(Media viewer)$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 700; }
+    opacity 1.0
+    background-effect { blur false; }
+}
+
+// mpv / vlc / haruna
+window-rule {
+    match app-id=r#"^(mpv|vlc|haruna)$"#
+    open-floating true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 400; }
+    variable-refresh-rate true
+    opacity 1.0
+    background-effect { blur false; }
+}
+
+// Picture-in-Picture
+// ВАЖНО: pin=true (окно поверх ВСЕХ воркспейсов) у niri нативно не
+// поддерживается — открытая тема (github.com/niri-wm/niri issue #932),
+// плавающее окно живёт только на своём воркспейсе. Если PiP "по всем
+// столам" критичен (для sendtompv / YouTube Music воркфлоу) — единственный
+// путь сейчас: сторонний демон, например niri-float-sticky
+// (github.com/probeldev/niri-float-sticky), который силой держит окно
+// видимым на всех воркспейсах. В конфиге это не настроить.
+window-rule {
+    match title="^(Picture-in-Picture|PiP)$"
+    open-floating true
+    default-column-width { fixed 350; }
+    default-window-height { fixed 220; }
+    default-floating-position x=1000 y=20 relative-to="top-left"
+    opacity 1.0
+    background-effect { blur false; }
+}
+
+// Kdenlive
+window-rule {
+    match app-id="^org\\.kde\\.kdenlive$"
+    opacity 1.0
+    background-effect { blur false; }
+}
+
+// Minecraft
+// no_anim и confine_pointer — Hyprland-специфика (глобальное отключение
+// анимаций на окно и принудительный pointer confinement), у niri в
+// window-rule такого нет. Указатель обычно и так захватывается сам через
+// pointer-constraints протокол, если игра его запрашивает.
+window-rule {
+    match app-id="^Minecraft$"
+    open-floating false
+    opacity 1.0
+    background-effect { blur false; }
+}
+
+// YouTube Music
+window-rule {
+    match app-id="^com\\.github\\.th_ch\\.youtube_music$"
+    background-effect { blur false; }
+}

@@ -1,0 +1,6 @@
+{
+    "device": "alsa_output.usb-fifine_Microphones_fifine_Ampli1_REV1.0-00.analog-stereo",
+    "device-description": "fifine Ampli1 Analog Stereo",
+    "device-profile": "Analog Output",
+    "preset-name": "HD272"
+}

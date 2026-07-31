@@ -1,0 +1,67 @@
+# ============================================================
+# requirements.txt — зависимости для OXWM-сетапа (аналог Hyprland)
+# Arch Linux. Секции: [pacman] официальные репы, [AUR] через yay/paru.
+# ============================================================
+
+# ------------------------------------------------------------
+# [pacman] — официальные репозитории
+# ------------------------------------------------------------
+
+picom                    # компоситор: blur/shadow/opacity/rounded corners — всё, чего нет в OXWM
+maim                     # скриншоты, замена grim
+slop                     # выделение области для maim -s, замена slurp
+xclip                    # буфер обмена из CLI, замена wl-copy/wl-paste
+alacritty                # терминал, замена foot (foot — Wayland-only)
+xss-lock                 # автоблокировка по бездействию, замена hypridle
+dunst                    # уведомления
+network-manager-applet   # nm-applet — трей-иконка NetworkManager
+blueman                  # bluetooth-менеджер (blueman-manager/blueman-applet)
+wmctrl                   # чтение _NET_CURRENT_DESKTOP для oxwm-workspace-switch
+xdotool                  # эмуляция нажатий клавиш из скриптов/жестов/reload OXWM
+playerctl                # медиаклавиши (play/pause/next/prev)
+brightnessctl            # яркость экрана, если backlightctl на неё завязан
+xorg-setxkbmap           # ремап Menu -> Mod5 (lv3:menu_switch)
+xorg-xprop               # чтобы смотреть WM_CLASS окон для правил picom/devilspie2/oxwm
+feh                      # движок обоев (аналог swaybg), заодно пишет ~/.fehbg для рестора
+qt5ct                    # таргет Qt5-темизации (пишет noctalia theme)
+qt6ct                    # таргет Qt6-темизации (пишет noctalia theme)
+
+# telegram-desktop, nautilus — скорее всего уже стоят с Hyprland,
+# но если ставишь с нуля:
+telegram-desktop
+nautilus
+
+# ------------------------------------------------------------
+# [AUR] — yay/paru
+# ------------------------------------------------------------
+
+devilspie2               # позиционирование floating-окон (move/size/pin/always-on-top)
+                          # ⚠ проверь сначала `pacman -Si devilspie2` — в части веток Arch он в extra
+libinput-gestures        # жесты тачпада, требует юзера в группе `input`
+clipmenu                 # менеджер истории буфера обмена, замена cliphist
+i3lock-color             # экран блокировки для xss-lock (форк i3lock с цветной темой)
+zen-browser-bin          # браузер, если ещё не стоит
+karing-bin                # VPN-клиент, если ещё не стоит
+wiremix                  # TUI-миксер pipewire, ⚠ тоже сверь пакет — недавно мог переехать в extra
+
+# noctalia — тот же пакет, что уже стоит под Hyprland/niri. На X11
+# НЕ запускаем сам шелл, только CLI `noctalia theme` для синхронизации
+# тем (см. wallpaper-random). Уже установлен, оставлено для справки:
+# noctalia
+
+# oxwm сам, если ставишь окружение с нуля (уже используешь — просто для справки):
+# oxwm-git
+
+# ------------------------------------------------------------
+# Быстрая установка
+# ------------------------------------------------------------
+#
+# sudo pacman -S --needed picom maim slop xclip alacritty xss-lock \
+#     dunst network-manager-applet blueman wmctrl xdotool playerctl \
+#     brightnessctl xorg-setxkbmap xorg-xprop telegram-desktop nautilus \
+#     feh qt5ct qt6ct
+#
+# yay -S --needed devilspie2 libinput-gestures clipmenu i3lock-color \
+#     zen-browser-bin karing-bin wiremix
+#
+# sudo gpasswd -a $USER input   # обязательно для libinput-gestures

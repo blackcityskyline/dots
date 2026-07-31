@@ -1,0 +1,20 @@
+hl.plugin = hl.plugin or {}
+hl.plugin.overview = {
+	panelColor = "rgba(1a1a1acc)",
+	panelBorderColor = "rgba(ffffff33)",
+	workspaceActiveBackground = "rgba(5294e2cc)",
+	workspaceInactiveBackground = "rgba(2e2e2ecc)",
+	workspaceActiveBorder = "rgba(5294e2ff)",
+	workspaceInactiveBorder = "rgba(ffffff1a)",
+	panelHeight = 80,
+	workspaceMargin = 16,
+	onBottom = false,
+	centerAligned = true,
+	autoDrag = false,
+	autoScroll = true,
+	exitOnClick = true,
+	exitOnSwitch = true,
+	showNewWorkspace = true,
+	showEmptyWorkspace = false,
+	exitKey = "Escape",
+}

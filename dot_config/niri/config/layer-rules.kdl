@@ -1,0 +1,44 @@
+// layer-rules.kdl — было: hypr/config/layers.lua
+
+// ---------------------------------------------------------------------------
+// LAYER RULES  (было: config/layers.lua)
+// ---------------------------------------------------------------------------
+
+layer-rule {
+    match namespace=r#"^(notification|dock|panel|attached-panel|osd)$"#
+    background-effect { xray false; }
+}
+
+layer-rule {
+    match namespace=r#"^noctalia-bar-.*$"#
+    background-effect { blur false; xray false; }
+}
+
+// launcher-overlay
+layer-rule {
+    match namespace=r#".*[Vv]icinae.*"#
+    background-effect { blur true; xray false; }
+}
+layer-rule {
+    match namespace=r#"^noctalia-launcher-overlay-.*$"#
+    background-effect { xray false; }
+}
+layer-rule {
+    match namespace="^snappy-switcher"
+    background-effect { blur true; xray false; }
+}
+
+// Logout dialog — блюр есть, слайд-анимация и dim_around из Hyprland
+// в niri layer-rule не настраиваются (нет per-surface custom-анимаций
+// и затемнения фона вокруг конкретного surface).
+layer-rule {
+    match namespace="logout_dialog"
+    background-effect { blur true; }
+}
+
+// swaync / уведомления — на случай если когда-нибудь вернёшься на swaync;
+// сейчас у тебя уведомления через Noctalia (см. правило выше).
+layer-rule {
+    match namespace=r#".*(swaync|notification).*"#
+    background-effect { blur true; }
+}

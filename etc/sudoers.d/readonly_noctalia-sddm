@@ -1,0 +1,2 @@
+black ALL=(ALL) NOPASSWD: /usr/bin/tee /usr/share/sddm/themes/*/theme.conf
+black ALL=(ALL) NOPASSWD: /usr/bin/cp * /usr/share/sddm/themes/*/Assets/background.png
