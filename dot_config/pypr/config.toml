@@ -1,0 +1,75 @@
+[pyprland]
+plugins = [
+    "scratchpads",
+    "expose",
+    "magnify",
+    "layout_center",
+    "workspaces_follow_focus",
+    "lost_windows",
+    "toggle_special",
+    "stash",
+]
+
+# ===== Scratchpads =====
+
+[scratchpads.term]
+animation = "fromTop"
+command = "foot --class scratch-term"
+class = "scratch-term"
+size = "70% 50%"
+margin = 50
+lazy = true
+
+[scratchpads.volume]
+animation = "fromRight"
+command = "pavucontrol"
+class = "org.pulseaudio.pavucontrol"
+size = "35% 80%"
+unfocus = "hide"
+lazy = true
+
+[scratchpads.files]
+animation = "fromBottom"
+command = "sh -c 'thunar || pcmanfm || nautilus -w || dolphin'"
+class = "Thunar"
+size = "60% 70%"
+margin = 50
+unfocus = "hide"
+lazy = true
+
+[scratchpads.btop]
+animation = "fromLeft"
+command = "foot --class scratch-btop -e btop"
+class = "scratch-btop"
+size = "50% 70%"
+margin = 50
+unfocus = "hide"
+lazy = true
+
+# ===== Stash =====
+
+[stash.S]
+animation = ""
+size = "24% 54%"
+position = "76% 22%"
+preserve_aspect = true
+
+[stash.C]
+animation = ""
+size = "24% 54%"
+position = "76% 22%"
+preserve_aspect = true
+
+# ===== Layout Center =====
+
+[layout_center]
+margin = 80
+next = "movefocus r"
+prev = "movefocus l"
+next2 = "movefocus d"
+prev2 = "movefocus u"
+
+# ===== Workspaces Follow Focus =====
+
+[workspaces_follow_focus]
+max_workspaces = 10

@@ -276,4 +276,4 @@ oxwm.autostart("dunst")
 oxwm.autostart(home .. "/bin/others/bt_autoconnect.sh")
 -- oxwm.autostart("feh --bg-scale " .. home .. "/path/to/wallpaper.jpg")
 
-oxwm.autostart(home .. "/bin/others/greeting daemon")
+oxwm.autostart(home .. "/.local/bin/greeting daemon")

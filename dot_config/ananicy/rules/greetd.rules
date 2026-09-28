@@ -1,0 +1,16 @@
+# greetd - дисплейный менеджер, запускающий ВЮЮ сессию.
+#
+# Стоковое правило (00-default/DEs-and-WMs/greetd.rules, пакет cachyos-ananicy-rules)
+# типизирует greetd как Launcher: nice 16 + ioclass idle. Hyprland, edgepad и всё,
+# что стартует в сессии, наследуют и то и другое - из-за чего курсор встаёт на
+# сотни миллисекунд во время сборки (см. tests/latency_under_load.rs).
+# Юнит greetd приоритет при этом не задаёт (Nice=0).
+#
+# Оверрайт: вернуть поведение по умолчанию - nice 0, best-effort I/O.
+#
+# Файл подключается симлинком из /etc/ananicy.d/01-custom/greetd.rules.
+# ВАЖНО: демон ananicy-cpp работает с ProtectHome=yes, поэтому цель симлинка
+# в /home ему не видна - нужен дроп-ин
+#   /etc/systemd/system/ananicy-cpp.service.d/home-rules.conf  (ProtectHome=read-only)
+# Без него оверрайт молча не загружается и выигрывает стоковое правило.
+{ "name": "greetd", "nice": 0, "ioclass": "best-effort", "ionice": 4 }

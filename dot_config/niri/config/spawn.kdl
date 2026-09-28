@@ -19,7 +19,7 @@ spawn-at-startup "vicinae" "server"
 
 // spawn-sh-at-startup "sleep 10 && $HOME/apps/sendtompv/install.sh"
 spawn-sh-at-startup "$HOME/dev/me/twtv/twtv-notify"
-spawn-sh-at-startup "$HOME/bin/others/greeting daemon"
+spawn-sh-at-startup "$HOME/.local/bin/greeting daemon"
 
 // НЕ переносил:
 //   hyprpm reload -n   — Hyprland plugin manager, под niri бессмысленен.

@@ -15,7 +15,7 @@ require("config/execs")
 require("config/variables")
 
 -- Animations
-require("animations/noanim")
+-- require("animations/noanim")
 
 -- Appearance
 require("config/appearance")
@@ -35,6 +35,9 @@ require("config/plugins")
 -- Keybindings
 require("config/keybinds")
 
+-- Pyprland Keybindings
+require("config/pypr")
+
 -- Gestures
 require("config/gestures")
 
@@ -45,8 +48,14 @@ require("config/input")
 require("config/misc")
 
 -- Shell Keybindings
-require("config/noctalia-shell")
+require("config/shell-default")
 -- require("config/modular-shell")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
+
+-- >>> HYPRLAND VISUAL EDITOR (HVE) <<<
+pcall(function()
+	dofile(os.getenv("HOME") .. "/.cache/noctalia/HVE/overlay.lua")
+end)
+-- <<< HYPRLAND VISUAL EDITOR (HVE) <<<

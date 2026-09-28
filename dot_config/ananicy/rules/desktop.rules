@@ -1,0 +1,78 @@
+# Правила десктопа — своя подборка того, что стоит оставить из cachyos-ananicy-rules
+# (пакет удалён; полный бэкап его /etc: ~/.cache/cachyos-ananicy-rules-etc-backup.tar.gz).
+# Подключается симлинком из /etc/ananicy.d/01-custom/desktop.rules.
+
+# ---- низкая латентность ----
+# (cachyos: Audio-Video/audioserver, Services/keyd, DEs-and-WMs/noctalia, DEs-and-WMs/xwayland)
+{ "name": "pipewire", "type": "LowLatency_RT" }
+{ "name": "pipewire-pulse", "type": "LowLatency_RT" }
+{ "name": "wireplumber", "type": "LowLatency_RT" }
+{ "name": "pulseaudio", "type": "LowLatency_RT" }
+{ "name": "keyd", "type": "LowLatency_RT" }
+{ "name": "noctalia", "type": "LowLatency_RT" }
+{ "name": "noctalia-qs", "type": "LowLatency_RT" }
+{ "name": "Xwayland", "type": "LowLatency_RT" }
+
+# ---- шеллы и терминалы ----
+# (cachyos: Terminals & Shells — бралось то, что стоит на машине или ставится обычно)
+{ "name": "bash", "type": "Doc-View" }
+{ "name": "fish", "type": "Doc-View" }
+{ "name": "zsh", "type": "Doc-View" }
+{ "name": "foot", "type": "Doc-View" }
+{ "name": "footclient", "type": "Doc-View" }
+{ "name": "kitty", "type": "Doc-View" }
+{ "name": "tmux", "type": "Doc-View" }
+{ "name": "alacritty", "type": "Doc-View" }
+{ "name": "wezterm-gui", "type": "Doc-View" }
+{ "name": "ghostty", "type": "Doc-View" }
+{ "name": "konsole", "type": "Doc-View" }
+{ "name": "gnome-terminal-server", "type": "Doc-View" }
+
+# ---- редакторы ----
+# (cachyos: Text Editors)
+{ "name": "nvim", "type": "Doc-View" }
+{ "name": "vim", "type": "Doc-View" }
+{ "name": "nano", "type": "Doc-View" }
+{ "name": "code", "type": "Doc-View" }
+{ "name": "code-insiders", "type": "Doc-View" }
+{ "name": "emacs", "type": "Doc-View" }
+{ "name": "kate", "type": "Doc-View" }
+
+# ---- браузеры ----
+# (cachyos: Browsers; helium добавлен от себя — терминал брокера)
+{ "name": "zen", "type": "Doc-View" }
+{ "name": "firefox", "type": "Doc-View" }
+{ "name": "chromium", "type": "Doc-View" }
+{ "name": "google-chrome-stable", "type": "Doc-View" }
+{ "name": "helium", "type": "Doc-View" }
+
+# ---- node: панели/лаунчеры, а не фон ----
+# В cachyos node шёл типом BG_CPUIO (nice 16 + ioclass idle + SCHED_IDLE) —
+# из-за этого vicinae-server и noctalia держали свой UI на SCHED_IDLE.
+# На этой машине node — только интерактивные оболочки, значит Doc-View.
+{ "name": "node", "type": "Doc-View" }
+
+# ---- плееры ----
+# (cachyos: Audio-Video/mpv)
+{ "name": "mpv", "type": "Player-Video" }
+
+# ---- фоновые службы десктопа ----
+# (cachyos: Services/dbus, misc-services, gvfs, accountsd, Tools/wl-clipboard)
+{ "name": "dbus-broker", "type": "Service" }
+{ "name": "dconf-service", "type": "Service" }
+{ "name": "gvfsd", "type": "Service" }
+{ "name": "gvfsd-fuse", "type": "Service" }
+{ "name": "upowerd", "type": "Service" }
+{ "name": "accounts-daemon", "type": "Service" }
+{ "name": "wl-paste", "type": "Service" }
+{ "name": "wl-copy", "type": "Service" }
+# В cachyos эти двое были BG_CPUIO (nice 16 + ioclass idle + sched idle): под
+# полной загрузкой сеть и Bluetooth начинали отставать. Service (10) — компромисс.
+{ "name": "NetworkManager", "type": "Service" }
+{ "name": "bluetoothd", "type": "Service" }
+
+# ---- осознанно НЕ перенесено из cachyos ----
+# * greetd -> Launcher (nice 16 + ioclass idle): гасил всю сессию — см. greetd.rules;
+# * node -> BG_CPUIO (nice 16 + idle): делать панели/лаунчеры на node вялыми — плохо;
+# * остальные ~15 800 правил (игры, VPN, Office, Networking под неустановленное ПО):
+#   на этой машине из них работало ~20 — они только маскировали настоящие проблемы.

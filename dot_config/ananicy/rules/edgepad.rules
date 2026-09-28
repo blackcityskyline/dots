@@ -1,0 +1,2 @@
+# Edgepad - high priority to avoid lag during builds
+{ "name": "edgepad", "type": "LowLatency_RT" }

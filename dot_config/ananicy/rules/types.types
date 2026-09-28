@@ -1,0 +1,22 @@
+# Типы приоритетов ananicy-cpp — своя замена 00-types.types из cachyos-ananicy-rules.
+# Пакет удалён; файл подключён симлинком из /etc/ananicy.d/00-types.types.
+#
+# Значения LowLatency_RT / Doc-View / Player-Video / Service унаследованы из
+# cachyos без изменений — они проверены на этой машине.
+
+# Звук, ввод, Xwayland: без заметных задержек.
+{ "type": "LowLatency_RT", "nice": -12, "ioclass": "best-effort" }
+
+# Интерактив: шеллы, терминалы, редакторы, браузеры.
+{ "type": "Doc-View", "nice": -4 }
+
+# Плееры.
+{ "type": "Player-Video", "nice": -4 }
+
+# Фоновые службы десктопа: не мешают, но и не умирают от голода.
+{ "type": "Service", "nice": 10, "ioclass": "best-effort", "ionice": 6 }
+
+# Сборка: компиляторы и сборщики уступают десктопу под нагрузкой.
+# Именно отсюда родилась эта вся история: cargo build держал nice 0 и выжимал
+# курсор до p95 565 мс (см. tests/latency_under_load.rs).
+{ "type": "Build", "nice": 10, "ioclass": "best-effort", "ionice": 7 }

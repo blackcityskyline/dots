@@ -1,0 +1,20 @@
+# Сборка уступает десктопу.
+#
+# Причина: cargo build на 4 ядрах держал nice 0 и выжимал форвардинг кадров
+# тачпада до p95 565 мс (tests/latency_under_load.rs показал 1617× разницу
+# между nice 16 и -11 под нагрузкой). С nice 10 сборка получает всё свободное
+# время, но уступает UI при конкуренции — скорость сборки в простое не падает.
+#
+# Подключается симлинком из /etc/ananicy.d/01-custom/build.rules.
+{ "name": "cargo", "type": "Build" }
+{ "name": "rustc", "type": "Build" }
+{ "name": "rustdoc", "type": "Build" }
+{ "name": "cc1", "type": "Build" }
+{ "name": "cc1plus", "type": "Build" }
+{ "name": "as", "type": "Build" }
+{ "name": "ld", "type": "Build" }
+{ "name": "lld", "type": "Build" }
+{ "name": "make", "type": "Build" }
+{ "name": "ninja", "type": "Build" }
+{ "name": "cmake", "type": "Build" }
+{ "name": "meson", "type": "Build" }
