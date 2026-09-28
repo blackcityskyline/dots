@@ -9,8 +9,8 @@
 #   1. ставит ananicy-cpp (extra), если его нет;
 #   2. удаляет cachyos-ananicy-rules — 15 800 чужих правил, включая баг
 #      greetd -> nice 16 + idle, который наследуется ВСЕЙ сессией;
-#   3. подключает ~/.config/ananicy/* симлингами на этот репозиторий
-#      (правила правятся тут, в git, а не в живой системе);
+#   3. раскладывает ~/.config/ananicy/* из этого репозитория (chezmoi apply
+#      делает то же самое — режимы совместимы);
 #   4. раскладывает симлинги в /etc/ananicy.d и drop-in
 #      ProtectHome=read-only (без него демон не видит /home и правила
 #      из хомяка молча не применяются);
@@ -56,34 +56,33 @@ else
     info "cachyos-ananicy-rules не установлен"
 fi
 
-# ---- 2. хомяк: симлинги на репозиторий -----------------------------------
+# ---- 2. хомяк: копии из репозитория --------------------------------------
+# Режим chezmoi: source -> apply -> копия в хомяке. Если встретится симлинг
+# из старого варианта — молча пересобирается в копию.
+deploy() {
+    src=$1 dst=$2
+    [ -f "$src" ] || die "нет исходника $src"
+    if [ -L "$dst" ]; then
+        rm -f "$dst"
+        cp -a "$src" "$dst"
+        info "хомяк: $dst (симлинг -> копия)"
+        return
+    fi
+    if [ -f "$dst" ] && cmp -s "$src" "$dst"; then
+        return
+    fi
+    if [ -e "$dst" ]; then
+        cp -a "$dst" "$dst.bak"
+        info "хомяк: $dst -> $dst.bak (расхождение с репозиторием)"
+    fi
+    cp -a "$src" "$dst"
+    info "хомяк: $dst <- репозиторий"
+}
 mkdir -p "$HOME_CFG/rules"
 for name in $RULES; do
-    link="$HOME_CFG/rules/$name"
-    src="$SRC/rules/$name"
-    [ -f "$src" ] || die "нет исходника $src"
-    if [ -L "$link" ] && [ "$(readlink "$link")" = "$src" ]; then
-        continue
-    fi
-    if [ -e "$link" ] && [ ! -L "$link" ]; then
-        cp -a "$link" "$link.bak"
-        info "старый $link -> $link.bak"
-    fi
-    ln -sfn "$src" "$link"
-    info "хомяк: rules/$name -> репозиторий"
+    deploy "$SRC/rules/$name" "$HOME_CFG/rules/$name"
 done
-
-link="$HOME_CFG/ananicy.conf"; src="$SRC/ananicy.conf"
-if [ -L "$link" ] && [ "$(readlink "$link")" = "$src" ]; then
-    :
-else
-    if [ -e "$link" ] && [ ! -L "$link" ]; then
-        cp -a "$link" "$link.bak"
-        info "старый $link -> $link.bak"
-    fi
-    ln -sfn "$src" "$link"
-    info "хомяк: ananicy.conf -> репозиторий"
-fi
+deploy "$SRC/ananicy.conf" "$HOME_CFG/ananicy.conf"
 
 # ---- 3. /etc: симлинги ---------------------------------------------------
 run mkdir -p /etc/ananicy.d/01-custom

@@ -1,0 +1,10 @@
+# Файлы, которые НЕ должны попадать в домашку при `chezmoi apply`:
+# это документация и скрипт настройки системы, а не dotfiles.
+README.md
+setup-ananicy.sh
+
+# Системные файлы: chezmoi не различает назначения (destination), поэтому
+# обычный apply утащил бы их в ~/etc, а `--destination /` заодно разнёс бы
+# /.config из-за dot_config/. Применяются отдельно: setup-ananicy.sh
+# (для ananicy) — остальное вручную/rsync.
+etc
