@@ -4,8 +4,13 @@
 
 hl.config({
 	render = {
-		direct_scanout = 2,
+		direct_scanout = 0,
 		new_render_scheduling = false,
+	},
+	cursor = {
+		no_hardware_cursors = 0,
+		enable_hyprcursor = true,
+		zoom_factor = 1.0,
 	},
 	xwayland = {
 		force_zero_scaling = true,
@@ -16,24 +21,24 @@ hl.config({
 	},
 	debug = {
 		vfr = true,
-		-- damage_tracking = 2,
+		damage_tracking = 2,
+		log_damage = true,
 	},
 	misc = {
 		-- Визуальные настройки
 		force_default_wallpaper = 0,
-		disable_hyprland_logo = false,
-		disable_splash_rendering = false,
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
 
 		-- Производительность
-		vrr = 1,
+		vrr = 0,
 		mouse_move_enables_dpms = true,
 		key_press_enables_dpms = true,
 		always_follow_on_dnd = true,
-		layers_hog_keyboard_focus = true,
 		animate_manual_resizes = false, -- Disabled for better resize performance
 		animate_mouse_windowdragging = false, -- Disabled for smoother dragging
 		disable_autoreload = false,
-		render_unfocused_fps = 5,
+		render_unfocused_fps = 30,
 
 		-- Фокус и управление окнами
 		focus_on_activate = true,
@@ -41,7 +46,7 @@ hl.config({
 
 		-- Дополнительное поведение
 		allow_session_lock_restore = true,
-		background_color = "rgb(000000)",
+		background_color = "#000000",
 		close_special_on_empty = true,
 		on_focus_under_fullscreen = 0,
 		initial_workspace_tracking = 0,
@@ -51,5 +56,8 @@ hl.config({
 
 		-- Уменьшение использования ресурсов
 		enable_swallow = false,
+	},
+	layers = {
+		layers_hog_keyboard_focus = true,
 	},
 })

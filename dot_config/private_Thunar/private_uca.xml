@@ -1,15 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <actions>
 <action>
-	<icon>utilities-terminal</icon>
-	<name>Open Terminal Here</name>
+	<icon>folder-new</icon>
+	<name>New Folder</name>
 	<submenu></submenu>
-	<unique-id>1783837161178857-1</unique-id>
-	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
-	<description>Example for a custom action</description>
+	<unique-id>1</unique-id>
+	<command>bash -c &apos;NAME=$(zenity --entry --title=&quot;New folder&quot; --text=&quot;Name:&quot; 2&gt;/dev/null); [ -n &quot;$NAME&quot; ] &amp;&amp; mkdir -p &quot;%f/$NAME&quot;&apos;</command>
+	<description></description>
 	<range></range>
 	<patterns>*</patterns>
-	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>document-new</icon>
+	<name>New File</name>
+	<submenu></submenu>
+	<unique-id>2</unique-id>
+	<command>bash -c &apos;NAME=$(zenity --entry --title=&quot;New file&quot; --text=&quot;Name:&quot; 2&gt;/dev/null); [ -n &quot;$NAME&quot; ] &amp;&amp; touch &quot;%f/$NAME&quot;&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Terminal Here</name>
+	<submenu>Custom</submenu>
+	<unique-id>10</unique-id>
+	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>system-run</icon>
+	<name>Open as Admin</name>
+	<submenu>Custom</submenu>
+	<unique-id>11</unique-id>
+	<command>pkexec thunar %f</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Git Status</name>
+	<submenu>Custom</submenu>
+	<unique-id>12</unique-id>
+	<command>exo-open --working-directory %f --launch TerminalEmulator -e &quot;git status&quot;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>edit-cut</icon>
+	<name>Move To...</name>
+	<submenu>Custom</submenu>
+	<unique-id>13</unique-id>
+	<command>bash -c &apos;DEST=$(zenity --file-selection --directory --title=&quot;Move to&quot; 2&gt;/dev/null); [ -n &quot;$DEST&quot; ] &amp;&amp; for f in %F; do mv -i &quot;$f&quot; &quot;$DEST/&quot;; done&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>edit-copy</icon>
+	<name>Copy To...</name>
+	<submenu>Custom</submenu>
+	<unique-id>14</unique-id>
+	<command>bash -c &apos;DEST=$(zenity --file-selection --directory --title=&quot;Copy to&quot; 2&gt;/dev/null); [ -n &quot;$DEST&quot; ] &amp;&amp; for f in %F; do cp -i &quot;$f&quot; &quot;$DEST/&quot;; done&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>user-trash</icon>
+	<name>Delete (No Trash)</name>
+	<submenu>Custom</submenu>
+	<unique-id>15</unique-id>
+	<command>bash -c &apos;for f in %F; do rm -rf &quot;$f&quot;; done&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>send-file</icon>
+	<name>Localsend</name>
+	<submenu>Custom</submenu>
+	<unique-id>16</unique-id>
+	<command>localsend send %F</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>package-x-generic</icon>
+	<name>Extract Here</name>
+	<submenu>Custom</submenu>
+	<unique-id>17</unique-id>
+	<command>bash -c &apos;for f in %F; do case &quot;$f&quot; in *.tar.bz2) tar xjf &quot;$f&quot;; *.tar.gz) tar xzf &quot;$f&quot;; *.tar.xz) tar xJf &quot;$f&quot;; *.tar.zst) tar --zstd -xf &quot;$f&quot;; *.zip) unzip &quot;$f&quot;; *.7z) 7z x &quot;$f&quot;; *.rar) unrar x &quot;$f&quot;; esac; done&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>package-x-generic</icon>
+	<name>Compress to tar.gz</name>
+	<submenu>Custom</submenu>
+	<unique-id>18</unique-id>
+	<command>bash -c &apos;cd &quot;$(dirname %f)&quot; &amp;&amp; tar czf &quot;$(basename %f).tar.gz&quot; &quot;$(basename %f)&quot;&apos;</command>
+	<description></description>
+	<range></range>
+	<patterns>*</patterns>
 	<directories/>
 </action>
 </actions>

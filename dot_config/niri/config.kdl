@@ -42,4 +42,10 @@ include "config/input.kdl"         // было: config/input.lua
 include "config/misc.kdl"          // было: config/misc.lua
 include "config/noctalia-shell.kdl" // было: config/noctalia-shell.lua
 
-include "noctalia.kdl"
+
+
+include "capsule.kdl"
+
+include "dch.kdl"
+
+include "dch.kdl"

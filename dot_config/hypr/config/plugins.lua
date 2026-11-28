@@ -2,25 +2,24 @@
 -- plugins.lua - Plugin management
 -- ===========================================
 
--- Plugins
--- require("plugins/hyprexpo")
--- require("plugins/scrolloverview")
--- require("plugins/hymission")
-require("plugins/gloview")
--- require("plugins/dynamic-curors")
--- require("plugins/hyprspace")
--- require("plugins/hyprbars")
--- require("plugins/hyprwinwrap")
-require("plugins/mousetrap")
+-- Load failures must not abort the rest of the config.
+local function load(name)
+	local ok, err = pcall(require, name)
+	if not ok then
+		print(name .. ": " .. tostring(err))
+	end
+end
 
--- local home = os.getenv("HOME")
--- package.path = package.path .. ";" .. home .. "/git/clone/Hyprspace/?.lua"
---
--- local hyprspace = require("Hyprspace")
--- hyprspace.setup({
--- 	plugin_path = home .. "/git/clone/Hyprspace/Hyprspace.so",
--- })
---
--- hl.bind("SUPER + k", function()
--- 	hl.plugin.Hyprspace.overview("toggle")
--- end)
+-- Plugins
+
+-- load("plugins/hyprexpo")
+-- load("plugins/scrolloverview")
+-- load("plugins/dynamic-curors")
+-- load("plugins/hyprbars")
+-- load("plugins/hyprwinwrap")
+load("plugins/mousetrap")
+load("plugins/hyprcapture")
+load("plugins/hyprview")
+load("plugins/hyprpad")
+-- load("plugins/hyprimate")
+-- load("plugins/hyprdrive")

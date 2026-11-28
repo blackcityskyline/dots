@@ -1,3 +1,117 @@
+" ============================================================================
+" Minimal vim config — 2026
+" ============================================================================
+
+" --- Plugins ---
+let s:plug_dir = '~/.vim/autoload/plug.vim'
+if empty(glob(expand(s:plug_dir)))
+  silent execute '!curl -fLo ' . expand(s:plug_dir) . ' --create-dirs
+        \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin('~/.vim/plugged')
+
+" LSP
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+call plug#end()
+
+" --- LSP: only for TOML, YAML, CONF ---
+let g:lsp_settings_filetypes = {
+      \ 'toml': ['taplo'],
+      \ 'yaml': ['yamlls'],
+      \ 'conf': ['yamlls'],
+      \ }
+
+" Auto-install LSP servers via vim-lsp-settings
+let g:lsp_settings_auto_install = 1
+let g:lsp_settings = {
+      \ 'taplo':  {'cmd': ['taplo', 'lsp', '--stdio']},
+      \ 'yamlls': {'cmd': ['yaml-language-server', '--stdio']},
+      \ }
+
+" LSP keymaps
+function! s:on_lsp_buffer_enabled() abort
+  setlocal omnifunc=lsp#complete
+  nnoremap <buffer> K     :LspHover<CR>
+  nnoremap <buffer> gd    :LspDefinition<CR>
+  nnoremap <buffer> gr    :LspReferences<CR>
+  nnoremap <buffer> gi    :LspImplementation<CR>
+  nnoremap <buffer> <F2>  :LspRename<CR>
+endfunction
+
+augroup vim_lsp
+  autocmd!
+  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
+augroup END
+
+" --- Noctalia theme ---
+if filereadable(expand('~/.config/vim/colors.vim'))
+  source ~/.config/vim/colors.vim
+endif
+
+" --- Transparency ---
+function! ToggleTransparency() abort
+  if exists('g:transparent')
+    unlet g:transparent
+    set winblend=0
+    if filereadable(expand('~/.config/vim/colors.vim'))
+      source ~/.config/vim/colors.vim
+    endif
+    echo 'Transparency: off'
+  else
+    let g:transparent = 1
+    set winblend=20
+    highlight Normal       guibg=NONE ctermbg=NONE
+    highlight NormalNC     guibg=NONE ctermbg=NONE
+    highlight LineNr       guibg=NONE ctermbg=NONE
+    highlight SignColumn   guibg=NONE ctermbg=NONE
+    highlight StatusLine   guibg=NONE ctermbg=NONE
+    highlight StatusLineNC guibg=NONE ctermbg=NONE
+    highlight EndOfBuffer  guibg=NONE ctermbg=NONE
+    echo 'Transparency: on'
+  endif
+endfunction
+
+nnoremap <leader>ut :call ToggleTransparency()<CR>
+
+" --- General ---
+set nocompatible
+filetype plugin indent on
+syntax on
+
 set number
 set relativenumber
-syntax on
+set cursorline
+set termguicolors
+set showmode
+set ruler
+set laststatus=2
+set wildmenu
+set wildmode=full
+set hidden
+set mouse=a
+set scrolloff=5
+set tabstop=2
+set shiftwidth=2
+set expandtab
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set splitright
+set splitbelow
+
+" No swap files
+set noswapfile
+set nobackup
+set nowritebackup
+
+" Clipboard
+if has('clipboard')
+  set clipboard+=unnamedplus
+endif

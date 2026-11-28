@@ -30,8 +30,8 @@ lazy = true
 
 [scratchpads.files]
 animation = "fromBottom"
-command = "sh -c 'thunar || pcmanfm || nautilus -w || dolphin'"
-class = "Thunar"
+command = "strata"
+class = "io.github.lgse.Strata"
 size = "60% 70%"
 margin = 50
 unfocus = "hide"

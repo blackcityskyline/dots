@@ -1,40 +1,40 @@
-# Функция для быстрого переключения ядер
-
-function kernel-switch --argument kernel_name
-    if test -z "$kernel_name"
-        echo "Использование: kernel-switch <имя_ядра>"
-        echo ""
-        echo "Примеры:"
+# Function for fast kernel switching
+function kernel-switch
+    if test (count $argv) -eq 0
+        echo "Usage: kernel-switch <kernel_name>"
+        echo "Examples:"
         echo "  kernel-switch linux-cachyos"
         echo "  kernel-switch linux-lts"
         echo "  kernel-switch linux-zen"
-        echo "  kernel-switch linux-cachyos-lts"
         return 1
     end
 
-    echo "Установка ядра $kernel_name..."
+    set -l kernel_name $argv[1]
 
-    # Проверить доступность
-    if not pacman -Ss $kernel_name >/dev/null 2>&1
-        echo "Ошибка: ядро $kernel_name не найдено в репозиториях"
-        echo "Проверьте: pacman -Ss $kernel_name"
+    echo "Installing kernel $kernel_name..."
+
+    # Check availability
+    if not pacman -Si $kernel_name >/dev/null 2>&1
+        echo "Error: kernel $kernel_name not found in repositories"
+        echo "Check: pacman -Ss $kernel_name"
         return 1
     end
 
-    # Установка
-    sudo pacman -S $kernel_name $kernel_name-headers
+    # Install
+    sudo pacman -S $kernel_name
 
-    # Обновление конфигов
-    echo "Обновление initramfs..."
+    # Update configs
+    echo "Updating initramfs..."
     sudo mkinitcpio -P
 
-    echo "Обновление GRUB..."
+    echo "Updating GRUB..."
     sudo grub-mkconfig -o /boot/grub/grub.cfg
 
+    echo "Done! Kernel $kernel_name installed."
+    echo "Reboot and select it in GRUB menu to use."
+
+    # Show comparison
     echo ""
-    echo "Готово! Ядро $kernel_name установлено."
-    echo "Для использования перезагрузитесь и выберите его в меню GRUB."
-    echo ""
-    echo "Текущее ядро: "(uname -r)
-    echo "Установленное: $kernel_name"
+    echo "Current kernel: "(uname -r)
+    echo "Installed: $kernel_name"
 end

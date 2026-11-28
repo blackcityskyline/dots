@@ -237,3 +237,4 @@ rename-files() {
     ;;
   esac
 }
+alias claude-proxy="bash /home/black/.config/claude-proxy/claude-proxy.sh"

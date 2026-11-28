@@ -3,5 +3,5 @@
     "/usr/share/hypr/stubs"
   ],
   "workspace.checkThirdParty": false,
-  "workspace.maxPreload": 55
+  "workspace.maxPreload": 1055
 }

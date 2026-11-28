@@ -16,13 +16,18 @@ local mousetrap = require("../plugins/mousetrap.init").setup({
 
 mousetrap.bind("top", function()
 	-- hl.exec_cmd("notify-send 'Mousetrap: Delayed touch'")
-	hl.exec_cmd("~/bin/noctalia/autohide-bar topbar toggle")
+	hl.exec_cmd("~/bin/noctalia/autohide-bar toggle topbar")
 end, { delay = 500 })
 
-mousetrap.bind("bottom", function()
+mousetrap.bind("left", function()
+	-- 	-- hl.exec_cmd("notify-send 'Mousetrap: Delayed touch'")
+	hl.exec_cmd("noctalia msg desktop-widgets-toggle")
+end, { delay = 1999 })
+
+mousetrap.bind("right", function()
 	-- hl.exec_cmd("notify-send 'Mousetrap: Delayed touch'")
-	hl.exec_cmd("~/bin/noctalia/autohide-bar botbar toggle")
-end, { delay = 500 })
+	hl.exec_cmd("~/bin/noctalia/noctalia-bulk")
+end, { delay = 999 })
 
 -- =============
 -- Corners
@@ -32,7 +37,7 @@ end, { delay = 500 })
 mousetrap.bind("top-right", function()
 	-- hl.exec_cmd("notify-send 'Mousetrap: Workspace overview'")
 	-- hl.plugin.hymission.toggle("onlycurrentworkspace")
-	hl.plugin.gloview.toggle()
+	hl.plugin.hyprview.one()
 end, { delay = 200 })
 
 mousetrap.bind("top-left", function()
@@ -42,8 +47,7 @@ end, { delay = 400 })
 -- Bottom
 mousetrap.bind("bottom-right", function()
 	-- hl.exec_cmd("notify-send 'Mousetrap: Workspace overview'")
-	-- hl.plugin.hymission.toggle("forceall")
-	hl.plugin.gloview.alttab()
+	hl.plugin.hyprview.all()
 end, { delay = 200 })
 
 mousetrap.bind("bottom-left", function()

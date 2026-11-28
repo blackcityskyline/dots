@@ -1,0 +1,27 @@
+Host winhome
+    HostName 192.168.0.114
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_winhome
+
+Host debian-server
+    HostName 2.27.11.153
+    User black
+    IdentityFile ~/.ssh/id_ed25519
+    Port 7331
+
+Host ubuntu-server
+    HostName 193.124.130.91  
+    User black
+    IdentityFile ~/.ssh/id_ed25519
+    Port 7331
+    IPQoS none
+    Ciphers aes128-ctr
+    MACs hmac-sha1
+    ServerAliveInterval 10
+    ServerAliveCountMax 3
+
+Host arch-server
+    HostName 192.168.0.101
+    User black
+    IdentityFile ~/.ssh/id_ed25519
+    Port 22

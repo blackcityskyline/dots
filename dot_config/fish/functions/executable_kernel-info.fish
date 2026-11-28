@@ -1,446 +1,349 @@
-function kernel-info --description "Универсальная информация о ядрах Arch-based систем"
-    # Цвета
+function kernel-info --description "Universal kernel info for Arch-based systems"
+    set -l bold (set_color -o)
+    set -l reset (set_color normal)
     set -l green (set_color green)
     set -l yellow (set_color yellow)
-    set -l cyan (set_color cyan)
     set -l red (set_color red)
     set -l blue (set_color blue)
     set -l magenta (set_color magenta)
-    set -l orange (set_color bryellow)
-    set -l reset (set_color normal)
+    set -l cyan (set_color cyan)
 
-    # Определить дистрибутив
-    set distro_name "Arch Linux"
-    set distro_id "arch"
-
+    # Detect distribution
+    set -l distro_name "Unknown"
+    set -l distro_family "unknown"
     if test -f /etc/os-release
-        set os_release (cat /etc/os-release)
-        set distro_name (echo $os_release | grep '^NAME=' | cut -d= -f2 | tr -d '"' | string trim)
-        set distro_id (echo $os_release | grep '^ID=' | cut -d= -f2 | tr -d '"' | string trim)
+        set distro_name (grep '^NAME=' /etc/os-release | cut -d= -f2 | string trim -c '"')
     end
 
-    # Определить поддерживаемые типы ядер
-    set has_cachyos (pacman -Q linux-cachyos 2>/dev/null || pacman -Ss linux-cachyos 2>/dev/null | grep -q '^cachyos/')
-    set has_chaotic_aur (grep -q 'chaotic-aur' /etc/pacman.conf 2>/dev/null)
-    set has_arch_repos (grep -q '\[core\]' /etc/pacman.conf 2>/dev/null)
-
-    # Заголовок в зависимости от дистрибутива
-    switch $distro_id
-        case cachyos
-            echo $magenta"🧠 АНАЛИЗ ЯДЕР CACHYOS"$reset
-            set distro_color $magenta
-        case manjaro
-            echo $green"🧠 АНАЛИЗ ЯДЕР MANJARO"$reset
-            set distro_color $green
-        case endeavouros
-            echo $blue"🧠 АНАЛИЗ ЯДЕР ENDEAVOUROS"$reset
-            set distro_color $blue
-        case arcolinux
-            echo $cyan"🧠 АНАЛИЗ ЯДЕР ARCOLINUX"$reset
-            set distro_color $cyan
-        case '*'
-            echo $cyan"🧠 АНАЛИЗ ЯДЕР ARCH-BASED СИСТЕМ"$reset
-            set distro_color $cyan
+    # Detect supported kernel types
+    set -l supports_cachyos false
+    set -l supports_aur false
+    set distro_family (echo $distro_name | string lower)
+    if string match -q "*cachyos*" $distro_family
+        set supports_cachyos true
+        set supports_aur true
+    else if string match -q "*arch*" $distro_family; or string match -q "*manjaro*" $distro_family; or string match -q "*endeavouros*" $distro_family; or string match -q "*arcolinux*" $distro_family
+        set supports_aur true
     end
 
-    echo $distro_color"══════════════════════════════════════════════"$reset
-    echo "Дистрибутив: $distro_name"
+    # Header based on distribution
+    set -l header_color $cyan
+    if string match -q "*cachyos*" $distro_family
+        set header_color $magenta
+        echo $magenta"CACHYOS KERNEL ANALYSIS"$reset
+    else if string match -q "*manjaro*" $distro_family
+        set header_color $green
+        echo $green"MANJARO KERNEL ANALYSIS"$reset
+    else if string match -q "*endeavouros*" $distro_family
+        set header_color $blue
+        echo $blue"ENDEAVOUROS KERNEL ANALYSIS"$reset
+    else if string match -q "*arcolinux*" $distro_family
+        set header_color $cyan
+        echo $cyan"ARCOLINUX KERNEL ANALYSIS"$reset
+    else if string match -q "*arch*" $distro_family
+        set header_color $cyan
+        echo $cyan"ARCH-BASED KERNEL ANALYSIS"$reset
+    end
+
+    echo ""
+    echo "Distribution: $distro_name"
     echo ""
 
-    # 1. Текущее ядро
-    set current_kernel (uname -r)
-    echo $yellow"1. Текущее загруженное ядро:"$reset
-    echo "   "$cyan$current_kernel$reset
+    # 1. Current kernel
+    echo $yellow"1. Current running kernel:"$reset
+    set -l current (uname -r)
+    echo "   Version: $current"
 
-    # Определяем тип ядра (универсально)
-    set kernel_type "стандартное"
-    set kernel_color $cyan
-
-    if string match -q "*cachyos*" $current_kernel
-        if string match -q "*lts*" $current_kernel
-            set kernel_type "CachyOS LTS"
-            set kernel_color $magenta
-        else if string match -q "*bmq*" $current_kernel
-            set kernel_type "CachyOS BMQ"
-            set kernel_color $orange
-        else
-            set kernel_type "CachyOS"
-            set kernel_color $magenta
-        end
-    else if string match -q "*zen*" $current_kernel
-        set kernel_type "Zen"
-        set kernel_color $blue
-    else if string match -q "*hardened*" $current_kernel
-        set kernel_type "Hardened"
-        set kernel_color $red
-    else if string match -q "*lts*" $current_kernel
-        set kernel_type "LTS"
-        set kernel_color $cyan
-    else if string match -q "*xanmod*" $current_kernel
-        set kernel_type "Xanmod"
-        set kernel_color $orange
-    else if string match -q "*ck*" $current_kernel
-        set kernel_type "CK"
-        set kernel_color $yellow
-    else if string match -q "*tkg*" $current_kernel
-        set kernel_type "TKG"
-        set kernel_color $green
-    else if string match -q "*rt*" $current_kernel
-        set kernel_type "Real-Time"
-        set kernel_color $red
-    else if string match -q "*libre*" $current_kernel
-        set kernel_type "Libre"
-        set kernel_color $green
+    # Determine kernel type (universal)
+    set -l kernel_type "standard"
+    if string match -q "*cachyos*" $current; or string match -q "*bmq*" $current; or string match -q "*zen*" $current; or string match -q "*hardened*" $current
+        set kernel_type "custom"
     end
 
-    echo "   "$kernel_color"• Тип: $kernel_type ядро"$reset
-
-    set kernel_build (uname -v)
-    echo "   "$blue"• Сборка:"$reset" "(string sub -l 60 $kernel_build)
-    echo ""
-
-    # 2. Установленные ядра (универсальный поиск)
-    echo $yellow"2. Установленные ядра:"$reset
-
-    # Получить ВСЕ ядра из pacman
-    set all_kernels (pacman -Q | grep -E '^linux(-|\$)' | grep -v 'headers\|firmware\|api-headers')
-
-    # Группировать по типам
-    set -l cachyos_kernels
-    set -l arch_official_kernels
-    set -l aur_kernels
-    set -l other_kernels
-
-    for kernel in $all_kernels
-        set name (echo $kernel | cut -d' ' -f1)
-        set ver (echo $kernel | cut -d' ' -f2)
-
-        # Классификация
-        if string match -q "*cachyos*" $name
-            set cachyos_kernels $cachyos_kernels "$name $ver"
-        else if string match -q "linux\$" $name || string match -q "linux-lts\$" $name || \
-               string match -q "linux-zen\$" $name || string match -q "linux-hardened\$" $name
-            set arch_official_kernels $arch_official_kernels "$name $ver"
-        else if string match -q "*xanmod*" $name || string match -q "*ck*" $name || \
-               string match -q "*tkg*" $name || string match -q "*rt*" $name || \
-               string match -q "*libre*" $name
-            set aur_kernels $aur_kernels "$name $ver"
-        else
-            set other_kernels $other_kernels "$name $ver"
-        end
+    if test $kernel_type = "custom"
+        echo "   "$green"Type: Custom kernel"$reset
+    else
+        echo "   "$blue"Type: Standard kernel"$reset
     end
 
-    # Вывод по группам
-    set has_any_kernels false
+    # 2. Installed kernels (universal search)
+    echo $yellow"2. Installed kernels:"$reset
 
-    # CachyOS ядра
-    if test -n "$cachyos_kernels"
-        set has_any_kernels true
-        echo "   "$magenta"CachyOS ядра:"$reset
-        for kernel in $cachyos_kernels
-            set name (echo $kernel | cut -d' ' -f1)
-            set ver (echo $kernel | cut -d' ' -f2)
+    # Get ALL kernels from pacman
+    set -l all_kernels (pacman -Q | grep '^linux' | grep -v 'headers\|firmware\|docs\|tools')
 
-            if string match -q "*$current_kernel*" $name
-                echo "   • "$green$name $ver$reset" "$cyan"← ТЕКУЩЕЕ"$reset
+    if test (count $all_kernels) -eq 0
+        echo "   "$red"No installed kernels found!"$reset
+        echo "   "$blue"Try: "$reset"pacman -Q | grep linux"
+    else
+        # Group by type
+        set -l cachyos_kernels
+        set -l official_kernels
+        set -l aur_kernels
+        set -l other_kernels
+
+        for kernel in $all_kernels
+            set -l name (echo $kernel | awk '{print $1}')
+            set -l ver (echo $kernel | awk '{print $2}')
+            if string match -q "*cachyos*" $name; or string match -q "*bmq*" $name; or string match -q "*zen*" $name; or string match -q "*hardened*" $name
+                set cachyos_kernels $cachyos_kernels "$name $ver"
+            else if string match -q "*arch*" $name
+                set official_kernels $official_kernels "$name $ver"
+            else if string match -q "*ck*" $name; or string match -q "*lts*" $name; or string match -q "*zen*" $name; or string match -q "*rt*" $name; or string match -q "*xanmod*" $name
+                set aur_kernels $aur_kernels "$name $ver"
             else
-                echo "   • "$magenta$name $ver$reset
+                set other_kernels $other_kernels "$name $ver"
             end
         end
-        echo ""
-    end
 
-    # Официальные Arch ядра
-    if test -n "$arch_official_kernels"
-        set has_any_kernels true
-        echo "   "$cyan"Официальные ядра Arch:"$reset
-        for kernel in $arch_official_kernels
-            set name (echo $kernel | cut -d' ' -f1)
-            set ver (echo $kernel | cut -d' ' -f2)
-
-            if string match -q "*$current_kernel*" $name
-                echo "   • "$green$name $ver$reset" "$cyan"← ТЕКУЩЕЕ"$reset
-            else
-                echo "   • "$cyan$name $ver$reset
-            end
-        end
-        echo ""
-    end
-
-    # AUR ядра
-    if test -n "$aur_kernels"
-        set has_any_kernels true
-        echo "   "$yellow"AUR ядра:"$reset
-        for kernel in $aur_kernels
-            set name (echo $kernel | cut -d' ' -f1)
-            set ver (echo $kernel | cut -d' ' -f2)
-
-            if string match -q "*$current_kernel*" $name
-                echo "   • "$green$name $ver$reset" "$cyan"← ТЕКУЩЕЕ"$reset
-            else
-                echo "   • "$yellow$name $ver$reset
-            end
-        end
-        echo ""
-    end
-
-    # Прочие ядра
-    if test -n "$other_kernels"
-        set has_any_kernels true
-        echo "   "$blue"Прочие ядра:"$reset
-        for kernel in $other_kernels
-            set name (echo $kernel | cut -d' ' -f1)
-            set ver (echo $kernel | cut -d' ' -f2)
-
-            if string match -q "*$current_kernel*" $name
-                echo "   • "$green$name $ver$reset" "$cyan"← ТЕКУЩЕЕ"$reset
-            else
-                echo "   • $name $ver"
-            end
-        end
-        echo ""
-    end
-
-    if not $has_any_kernels
-        echo "   "$red"Не найдено установленных ядер!"$reset
-        echo "   "$blue"Попробуйте: "$reset"pacman -Q | grep linux"
-    end
-    echo ""
-
-    # 3. Файлы в /boot (универсальный поиск)
-    echo $yellow"3. Файлы ядер в /boot:"$reset
-
-    # Поиск файлов ядер разными способами
-    set boot_files ""
-
-    # Основные пути
-    for path in /boot /boot/efi /boot/EFI /efi /efi/EFI
-        if test -d $path
-            set files (find $path -maxdepth 1 -name "vmlinuz-*" -type f 2>/dev/null)
-            if test -n "$files"
-                set boot_files $boot_files $files
-            end
-        end
-    end
-
-    # Поиск по общему шаблону
-    if test -z "$boot_files"
-        set boot_files (find /boot -name "vmlinuz-*" -type f 2>/dev/null | head -10)
-    end
-
-    # Если ничего не найдено, попробовать ls
-    if test -z "$boot_files"
-        set boot_files (ls /boot/vmlinuz-* 2>/dev/null)
-    end
-
-    # Убрать дубликаты и отсортировать
-    set boot_files (echo $boot_files | tr ' ' '\n' | sort -u)
-
-    if test -n "$boot_files"
-        for file in $boot_files
-            set fname (basename $file)
-            if test -f $file
-                set fsize (stat -c%s "$file" 2>/dev/null || echo "0")
-                set fhuman (numfmt --to=iec --suffix=B $fsize 2>/dev/null || echo "$fsize байт")
-
-                # Цвет в зависимости от типа
-                if string match -q "*cachyos*" $fname
-                    set fcolor $magenta
-                else if string match -q "*zen*" $fname
-                    set fcolor $blue
-                else if string match -q "*lts*" $fname
-                    set fcolor $cyan
-                else if string match -q "*hardened*" $fname
-                    set fcolor $red
-                else if string match -q "*xanmod*" $fname || string match -q "*ck*" $fname || \
-                       string match -q "*tkg*" $fname
-                    set fcolor $yellow
+        # Output by groups
+        if test (count $cachyos_kernels) -gt 0
+            echo "   "$magenta"CachyOS kernels:"$reset
+            for kernel in $cachyos_kernels
+                set -l name (echo $kernel | awk '{print $1}')
+                set -l ver (echo $kernel | awk '{print $2}')
+                if string match -q "*$current*" $kernel
+                    echo "   • "$green$name $ver$reset" "$cyan"<-- CURRENT"$reset
                 else
-                    set fcolor $green
+                    echo "   • "$green$name $ver$reset
                 end
+            end
+            echo ""
+        end
 
-                if string match -q "*$current_kernel*" $fname
-                    echo "   • "$fcolor$fname$reset" ("$fhuman") "$green"← ТЕКУЩЕЕ"$reset
+        if test (count $official_kernels) -gt 0
+            echo "   "$cyan"Official Arch kernels:"$reset
+            for kernel in $official_kernels
+                set -l name (echo $kernel | awk '{print $1}')
+                set -l ver (echo $kernel | awk '{print $2}')
+                if string match -q "*$current*" $kernel
+                    echo "   • "$green$name $ver$reset" "$cyan"<-- CURRENT"$reset
                 else
-                    echo "   • "$fcolor$fname$reset" ("$fhuman")"
+                    echo "   • "$green$name $ver$reset
                 end
+            end
+            echo ""
+        end
+
+        if test (count $aur_kernels) -gt 0
+            echo "   "$yellow"AUR kernels:"$reset
+            for kernel in $aur_kernels
+                set -l name (echo $kernel | awk '{print $1}')
+                set -l ver (echo $kernel | awk '{print $2}')
+                if string match -q "*$current*" $kernel
+                    echo "   • "$green$name $ver$reset" "$cyan"<-- CURRENT"$reset
+                else
+                    echo "   • "$green$name $ver$reset
+                end
+            end
+            echo ""
+        end
+
+        if test (count $other_kernels) -gt 0
+            echo "   "$blue"Other kernels:"$reset
+            for kernel in $other_kernels
+                set -l name (echo $kernel | awk '{print $1}')
+                set -l ver (echo $kernel | awk '{print $2}')
+                if string match -q "*$current*" $kernel
+                    echo "   • "$green$name $ver$reset" "$cyan"<-- CURRENT"$reset
+                else
+                    echo "   • "$green$name $ver$reset
+                end
+            end
+        end
+    end
+
+    # 3. Files in /boot (universal search)
+    echo $yellow"3. Kernel files in /boot:"$reset
+
+    # Search kernel files various ways
+    set -l boot_files
+
+    # Primary paths
+    for path in /boot/vmlinuz-* /boot/initramfs-*.img /boot/EFI/Linux/*.efi
+        for f in $path
+            if test -f $f
+                set boot_files $boot_files $f
+            end
+        end
+    end
+
+    # General pattern search
+    if test (count $boot_files) -eq 0
+        for f in (find /boot -type f \( -name "*vmlinuz*" -o -name "*initramfs*" -o -name "*.efi" \) 2>/dev/null)
+            set boot_files $boot_files $f
+        end
+    end
+
+    # If nothing found, try ls
+    if test (count $boot_files) -eq 0
+        set boot_files (ls /boot/* 2>/dev/null)
+    end
+
+    # Deduplicate and sort
+    set -l unique_files
+    for f in $boot_files
+        if not contains $f $unique_files
+            set unique_files $unique_files $f
+        end
+    end
+    set boot_files $unique_files
+
+    if test (count $boot_files) -gt 0
+        for f in $boot_files
+            set -l fname (basename $f)
+            set -l fsize (stat -c %s $f 2>/dev/null || echo 0)
+            set fhuman (numfmt --to=iec --suffix=B $fsize 2>/dev/null || echo "$fsize bytes")
+            # Color by type
+            set -l fcolor $white
+            if string match -q "*vmlinuz*" $fname
+                set fcolor $green
+            else if string match -q "*initramfs*" $fname
+                set fcolor $cyan
+            else if string match -q "*.efi" $fname
+                set fcolor $yellow
+            end
+            if string match -q "*$current*" $fname
+                echo "   • "$fcolor$fname$reset" ("$fhuman") "$green"<-- CURRENT"$reset
+            else
+                echo "   • "$fcolor$fname$reset" ("$fhuman")"
             end
         end
     else
-        echo "   "$yellow"Файлы ядер не найдены в стандартных местах"$reset
-        echo "   "$blue"Поиск по всей системе: "$reset"(find / -name \"*vmlinuz*\" 2>/dev/null | wc -l) файлов"
+        echo "   "$yellow"No kernel files found in standard locations"$reset
+        echo "   "$blue"Full system search: "$reset"(find / -name \"*vmlinuz*\" 2>/dev/null | wc -l) files"
     end
-    echo ""
 
-    # 4. Доступные в репозиториях (умный поиск)
-    echo $yellow"4. Доступные ядра в репозиториях:"$reset
+    # 4. Available in repositories (smart search)
+    echo $yellow"4. Available kernels in repositories:"$reset
 
-    # Проверяем доступные репозитории
-    set has_arch_repo (pacman -Sl core 2>&1 | grep -q "database not found" && echo false || echo true)
-    set has_extra_repo (pacman -Sl extra 2>&1 | grep -q "database not found" && echo false || echo true)
-    set has_cachyos_repo (pacman -Sl cachyos 2>&1 | grep -q "database not found" && echo false || echo true)
-    set has_chaotic_repo (pacman -Sl chaotic-aur 2>&1 | grep -q "database not found" && echo false || echo true)
+    # Check available repos
+    set -l has_aur_helper (command -v yay || command -v paru || command -v pamac || echo "")
 
-    # Arch репозитории
-    if $has_arch_repo || $has_extra_repo
-        echo "   "$cyan"Официальные репозитории Arch:"$reset
-        set arch_kernels (pacman -Ss ^linux- 2>/dev/null | grep -E '^(core|extra)/' | grep -v 'headers\|docs\|firmware\|tools' | head -5)
-
-        if test -n "$arch_kernels"
-            for kernel in $arch_kernels
-                set kname (echo $kernel | cut -d' ' -f1)
-                if pacman -Q $kname >/dev/null 2>&1
-                    set kinstalled (pacman -Q $kname | cut -d' ' -f2)
-                    echo "   • "$green$kname $kinstalled$reset" "$cyan"[установлен]"$reset
-                else
-                    echo "   • $kernel"
-                end
+    # Arch repos
+    if test -f /etc/pacman.d/mirrorlist; or test -f /etc/pacman.conf
+        echo "   "$cyan"Official Arch repositories:"$reset
+        for kname in linux linux-lts linux-zen linux-hardened
+            set kinstalled ""
+            if pacman -Q $kname >/dev/null 2>&1
+                set kinstalled "$cyan[installed]"$reset
             end
-        else
-            echo "   "$yellow"Не удалось получить список ядер"$reset
+            echo "   • "$green$kname $kinstalled$reset
         end
-        echo ""
+    else
+        echo "   "$yellow"Could not get kernel list"$reset
     end
 
-    # CachyOS репозитории
-    if $has_cachyos_repo
-        echo "   "$magenta"Репозитории CachyOS:"$reset
-        set cachyos_kernels (pacman -Ss linux-cachyos 2>/dev/null | grep '^cachyos/' | head -5)
-
-        if test -n "$cachyos_kernels"
-            for kernel in $cachyos_kernels
-                set kname (echo $kernel | cut -d' ' -f1)
-                if pacman -Q $kname >/dev/null 2>&1
-                    set kinstalled (pacman -Q $kname | cut -d' ' -f2)
-                    echo "   • "$green$kname $kinstalled$reset" "$cyan"[установлен]"$reset
-                else
-                    echo "   • $kernel"
-                end
+    # CachyOS repos
+    if test "$supports_cachyos" = "true"
+        echo "   "$magenta"CachyOS repositories:"$reset
+        for kname in linux-cachyos linux-cachyos-lts linux-cachyos-zen linux-cachyos-bmq
+            set kinstalled ""
+            if pacman -Q $kname >/dev/null 2>&1
+                set kinstalled "$cyan[installed]"$reset
             end
-        else
-            echo "   "$yellow"Ядра CachyOS не найдены"$reset
+            echo "   • "$green$kname $kinstalled$reset
         end
-        echo ""
     end
 
-    # Chaotic-AUR
-    if $has_chaotic_repo
-        echo "   "$yellow"Chaotic-AUR (AUR ядра):"$reset
-        echo "   • linux-xanmod (кастомная сборка)"
-        echo "   • linux-ck (патчи Con Kolivas)"
-        echo "   • linux-tkg (игровая оптимизация)"
-        echo "   • linux-rt (реального времени)"
-        echo ""
-    else if command -v yay >/dev/null || command -v paru >/dev/null
-        echo "   "$yellow"AUR ядра (через yay/paru):"$reset
-        echo "   • linux-xanmod (кастомная сборка)"
-        echo "   • linux-ck (патчи Con Kolivas)"
-        echo "   • linux-tkg (игровая оптимизация)"
-        echo "   • linux-rt (реального времени)"
-        echo ""
+    # AUR
+    if test "$supports_aur" = "true"
+        echo "   "$yellow"Chaotic-AUR (AUR kernels):"$reset
+        echo "   • linux-xanmod (custom build)"
+        echo "   • linux-ck (Con Kolivas patches)"
+        echo "   • linux-tkg (gaming optimizations)"
+        echo "   • linux-rt (real-time)"
+
+        if test -n "$has_aur_helper"
+            echo "   "$yellow"AUR kernels (via $has_aur_helper):"$reset
+            echo "   • linux-xanmod (custom build)"
+            echo "   • linux-ck (Con Kolivas patches)"
+            echo "   • linux-tkg (gaming optimizations)"
+            echo "   • linux-rt (real-time)"
+        end
     end
 
-    # 5. Системная информация
-    echo $yellow"5. Системная информация:"$reset
-    echo "   • Архитектура: "(uname -m)
-    echo "   • Загрузчик: "(command -v grub-install >/dev/null && echo "GRUB" || \
-                           test -d /boot/loader/entries && echo "systemd-boot" || \
-                           test -f /boot/refind_linux.conf && echo "rEFInd" || \
-                           echo "не определен")
+    # 5. System information
+    echo $yellow"5. System information:"$reset
+    echo "   • Architecture: "(uname -m)
+    set -l bootloader (command -v grub-install >/dev/null && echo "GRUB" || \
+                        command -v bootctl >/dev/null && echo "systemd-boot" || \
+                        command -v rEFInd-install >/dev/null && echo "rEFInd" || \
+                        echo "unknown")
+    echo "   • Bootloader: $bootloader"
 
-    if command -v grub-install >/dev/null
-        set grub_version (grub-install --version 2>/dev/null | head -1 | awk '{print $NF}')
-        echo "   • Версия GRUB: $grub_version"
+    if test "$bootloader" = "GRUB"
+        set grub_version (pacman -Q grub 2>/dev/null | awk '{print $2}' || echo "unknown")
+        echo "   • GRUB version: $grub_version"
     end
 
-    echo "   • Тип системы: "(test -d /sys/firmware/efi && echo "UEFI" || echo "BIOS/Legacy")
-    echo "   • Загружено модулей: "(lsmod | wc -l)
+    echo "   • System type: "(test -d /sys/firmware/efi && echo "UEFI" || echo "BIOS/Legacy")
+    echo "   • Loaded modules: "(lsmod | wc -l)
 
-    # Параметры ядра
+    # Kernel parameters
     if test -f /proc/cmdline
-        set cmdline (cat /proc/cmdline)
-        echo "   • Параметры ядра: "(string sub -l 60 $cmdline)"..."
-
-        # Полезные параметры
-        if string match -q "*subvol=*" $cmdline
-            set subvol (echo $cmdline | grep -o 'subvol=[^ ]*')
-            echo "   • Файловая система: BTRFS $subvol"
-        else if string match -q "*root=*" $cmdline
-            set root_dev (echo $cmdline | grep -o 'root=[^ ]*' | cut -d= -f2)
-            echo "   • Корневой раздел: $root_dev"
+        echo "   • Kernel parameters: "(string sub -l 60 (cat /proc/cmdline))"..."
+        set -l cmdline (cat /proc/cmdline)
+        # Useful parameters
+        if string match -q "*rootflags=subvol*" $cmdline
+            set subvol (echo $cmdline | grep -oP 'subvol=\K[^ ]+' || echo "unknown")
+            echo "   • Filesystem: BTRFS $subvol"
         end
-    end
-    echo ""
-
-    # 6. Статус системы
-    echo $green"📊 СТАТУС СИСТЕМЫ:"$reset
-    echo "   • Время работы: "(uptime -p | cut -d' ' -f2- || echo "неизвестно")
-
-    # Память
-    if command -v free >/dev/null
-        set mem_info (free -h | grep Mem 2>/dev/null)
-        if test -n "$mem_info"
-            echo "   • Память: "(echo $mem_info | awk '{print $3 "/" $2 " (" $4 " свободно)"}')
-        end
+        set root_dev (echo $cmdline | grep -oP 'root=\K[^ ]+' || echo "unknown")
+        echo "   • Root partition: $root_dev"
     end
 
-    # Диск
+    # 6. System status
+    echo $green" SYSTEM STATUS:"$reset
+    echo "   • Uptime: "(uptime -p | cut -d' ' -f2- || echo "unknown")
+
+    # Memory
+    if test -f /proc/meminfo
+        set mem_info (cat /proc/meminfo)
+        echo "   • Memory: "(echo $mem_info | awk '/MemTotal/{total=$2}/MemAvailable/{avail=$2}END{print avail "/" total " (" int(avail*100/total) "% free)"}')
+    end
+
+    # Disk
     if command -v df >/dev/null
-        set disk_info (df -h / | tail -1 2>/dev/null)
-        if test -n "$disk_info"
-            echo "   • Диск (/): "(echo $disk_info | awk '{print $3 "/" $2 " (" $5 ")"}')
+        set disk_info (df -h / | tail -1)
+        echo "   • Disk (/): "(echo $disk_info | awk '{print $3 "/" $2 " (" $5 ")"}')
+    end
+
+    # 7. Recommendations for specific system
+    echo $magenta" RECOMMENDATIONS:"$reset
+
+    if string match -q "*cachyos*lts*" $current
+        echo "   Using CachyOS LTS (stable)."
+        echo "   To test a new kernel: "$magenta"sudo pacman -S linux-cachyos"$reset
+    else if string match -q "*cachyos*" $current
+        echo "   Using CachyOS main (latest)."
+        echo "   For stability: "$magenta"sudo pacman -S linux-cachyos-lts"$reset
+    else if string match -q "*manjaro*" $distro_family
+        echo "   Manjaro uses its own kernels."
+        echo "   Update: "$green"sudo pacman -Syu"$reset
+        echo "   Install LTS: "$green"sudo pacman -S linux-lts"$reset
+    else if string match -q "*arch*" $distro_family
+        if test "$supports_cachyos" = "true"
+            echo "   Using CachyOS kernel."
+            echo "   Update: "$magenta"sudo pacman -Syu"$reset
+        else
+            echo "   Try CachyOS kernels: "$magenta"sudo pacman -S linux-cachyos"$reset
+        end
+        if string match -q "*zen*" $current; or string match -q "*lts*" $current
+            echo "   Using Arch kernel."
+            echo "   Update: "$cyan"sudo pacman -Syu"$reset
+        else
+            echo "   Try CachyOS: "$magenta"sudo pacman -S linux-cachyos"$reset
         end
     end
-    echo ""
 
-    # 7. Рекомендации для конкретной системы
-    echo $magenta"💡 РЕКОМЕНДАЦИИ:"$reset
+    echo $blue" GENERAL COMMANDS:"$reset
+    echo "   • Update all: sudo pacman -Syu"
+    echo "   • Update GRUB: sudo grub-mkconfig -o /boot/grub/grub.cfg"
+    echo "   • Rebuild initramfs: sudo mkinitcpio -P"
+    echo "   • Show GRUB menu: reboot, press Esc/Shift"
 
-    switch $distro_id
-        case cachyos
-            if string match -q "*lts*" $current_kernel
-                echo "   Используется CachyOS LTS (стабильное)."
-                echo "   Для тестирования нового ядра: "$magenta"sudo pacman -S linux-cachyos"$reset
-            else
-                echo "   Используется CachyOS основное (новейшее)."
-                echo "   Для стабильности: "$magenta"sudo pacman -S linux-cachyos-lts"$reset
-            end
-
-            if $has_arch_repo
-                echo "   Также доступны Arch ядра: "$cyan"sudo pacman -S linux-zen"$reset
-            end
-
-        case manjaro
-            echo "   Manjaro использует собственные ядра."
-            echo "   Обновить: "$green"sudo pacman -Syu"$reset
-            echo "   Установить LTS: "$green"sudo pacman -S linux-lts"$reset
-
-        case '*'
-            # Общие рекомендации для Arch-based
-            if string match -q "*cachyos*" $current_kernel
-                echo "   Используется ядро CachyOS."
-                if $has_cachyos_repo
-                    echo "   Обновить: "$magenta"sudo pacman -Syu"$reset
-                end
-                echo "   Попробовать Arch ядра: "$cyan"sudo pacman -S linux-zen"$reset
-            else
-                echo "   Используется Arch-ядро."
-                echo "   Обновить: "$cyan"sudo pacman -Syu"$reset
-                if $has_cachyos_repo
-                    echo "   Попробовать CachyOS: "$magenta"sudo pacman -S linux-cachyos"$reset
-                end
-            end
-    end
-
-    echo ""
-    echo $blue"⚙️  ОБЩИЕ КОМАНДЫ:"$reset
-    echo "   • Обновить всё: sudo pacman -Syu"
-    echo "   • Обновить GRUB: sudo grub-mkconfig -o /boot/grub/grub.cfg"
-    echo "   • Пересобрать initramfs: sudo mkinitcpio -P"
-    echo "   • Показать меню GRUB: перезагрузиться, нажать Esc/Shift"
-    echo ""
-
-    # Информация о версии скрипта
-    echo $yellow"ℹ️  Универсальный скрипт для Arch-based систем"$reset
-    echo "   Поддерживает: Arch, CachyOS, Manjaro, EndeavourOS, ArcoLinux и другие"
+    # Script version info
+    echo $yellow" Universal script for Arch-based systems"$reset
+    echo "   Supports: Arch, CachyOS, Manjaro, EndeavourOS, ArcoLinux and others"
 end

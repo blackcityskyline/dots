@@ -43,7 +43,7 @@ hl.bind(S .. " + F2", hl.dsp.exec_cmd(pypr .. " layout_center next"), { descript
 -- ===========================================
 
 hl.bind(S .. " + N", hl.dsp.exec_cmd(pypr .. " toggle_special stash"), { description = "Move window to stash" })
-hl.bind(SC .. " + N", hl.dsp.exec_cmd("togglespecialworkspace stash"), { description = "Toggle stash workspace" })
+hl.bind(SC .. " + N", hl.dsp.workspace.toggle_special("stash"), { description = "Toggle stash workspace" })
 
 -- ===========================================
 -- Stash (pinned floating overlays)

@@ -1,3 +1,4 @@
+-- colors = require("capsule_colors")
 -- ===========================================
 -- hyprland.lua — main
 -- ===========================================
@@ -51,11 +52,35 @@ require("config/misc")
 require("config/shell-default")
 -- require("config/modular-shell")
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
+-- Added by Hyprland Settings (Noctalia plugin): loads the file its panel writes.
+-- Move it up if a later block here must win over the panel.
+-- require("hyprland-settings")
 
--- >>> HYPRLAND VISUAL EDITOR (HVE) <<<
+-- For Capsule Color templates
+-- require("capsule").apply_theme()
+
+-- DMS Include Configs
+require("dms.cursor")
+require("dms.binds")
+require("dms.binds-user")
+
+-- For Noctalia Color templates
+
+-- For DCH Color templates
+require("dch").apply_theme()
+
+require("dms.outputs")
+
+require("dms.input")
+
+-- >>> Hyprland Animations <<<
 pcall(function()
-	dofile(os.getenv("HOME") .. "/.cache/noctalia/HVE/overlay.lua")
+	dofile(os.getenv("HOME") .. "/.config/hypr/animations/active.lua")
 end)
--- <<< HYPRLAND VISUAL EDITOR (HVE) <<<
+-- <<< Hyprland Animations <<<
+require("dms.windowrules")
+
+-- Hyprland Visual Editor (Noctalia plugin) used to be appended here by its
+-- service and overrode every animation preset. The plugin is removed; the
+-- vicinae hypr preset is the last animation writer again.
+

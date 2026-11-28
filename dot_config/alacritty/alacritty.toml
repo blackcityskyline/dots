@@ -1,9 +1,17 @@
 [general]
+import = ["theme.toml"    "~/.config/alacritty/themes/capsule.toml",
+    "~/.config/alacritty/themes/dch.toml",
+    "~/.config/alacritty/themes/dch.toml",
+]
+[general    "~/.config/alacritty/themes/capsule.toml",
+]
 live_config_reload = true
 working_directory = "None"
 import = [
   # "~/.config/alacritty/colorschemes/tokyonight.toml",
-  "~/.config/alacritty/themes/noctalia.toml",
+    "~/.config/alacritty/themes/capsule.toml",
+    "~/.config/alacritty/themes/dch.toml",
+    "~/.config/alacritty/themes/dch.toml",
 ]
 [terminal.shell]
 program = "/usr/bin/fish"

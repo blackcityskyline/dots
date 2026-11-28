@@ -1,80 +1,70 @@
-# Функция для удаления ядер
+# Function to remove kernels
 function kernel-remove
-    set current (uname -r)
+    set -l current (uname -r)
 
-    echo "Удаление ядер"
-    echo "============="
-    echo ""
-    echo "Текущее ядро: "(set_color green)$current(set_color normal)
-    echo ""
-
-    # Показать все ядра с номерами
-    set -l kernel_list (pacman -Q | grep -E '^linux(-|$)' | grep -v 'headers\|firmware' | sort)
-
-    echo "Выберите ядро для удаления:"
+    echo "Kernel removal"
+    echo "==============="
+    echo "Current kernel: "(set_color green)$current(set_color normal)
     echo ""
 
-    set i 1
-    for kernel in $kernel_list
-        set name (echo $kernel | cut -d' ' -f1)
-
-        # Помечаем активное ядро
-        if string match -q "*$name*" $current
-            echo "  [$i] "$(set_color red)"$kernel ← АКТИВНОЕ! НЕ УДАЛЯЙТЕ!"$(set_color normal)
-        else
-            echo "  [$i] $kernel"
-        end
-        set i (math $i + 1)
+    # Show all kernels with numbers
+    set -l kernels (pacman -Q | grep '^linux' | grep -v 'headers\|firmware\|docs\|tools')
+    if test (count $kernels) -eq 0
+        echo "No installed kernels found."
+        return 1
     end
 
-    echo ""
-    echo "  [a] Удалить все неактивные"
-    echo "  [q] Выйти"
+    echo "Select a kernel to remove:"
+    set -l i 0
+    for kernel in $kernels
+        set i (math $i + 1)
+        set -l name (echo $kernel | awk '{print $1}')
+        # Mark active kernel
+        if string match -q "*$current*" $name
+            echo "  [$i] "$(set_color red)"$name <-- ACTIVE! DO NOT REMOVE!"$(set_color normal)
+        else
+            echo "  [$i] $name"
+        end
+    end
+    echo "  [a] Remove all inactive"
+    echo "  [q] Quit"
     echo ""
 
-    read -l -P "Выбор: " choice
+    read -l -P "Choice: " choice
 
     switch $choice
-        case "q" "Q"
-            echo "Выход."
-            return 0
-        case "a" "A"
-            echo "Удаление всех неактивных ядер..."
-            for kernel in $kernel_list
-                set name (echo $kernel | cut -d' ' -f1)
-                if not string match -q "*$name*" $current
-                    echo "  Удаление: $name"
-                    sudo pacman -Rns $name $name-headers 2>/dev/null || true
+        case q
+            echo "Exit."
+            return
+        case a
+            echo "Removing all inactive kernels..."
+            for kernel in $kernels
+                set -l name (echo $kernel | awk '{print $1}')
+                if not string match -q "*$current*" $name
+                    echo "  Removing: $name"
+                    sudo pacman -R $name
                 end
             end
+            echo "Done!"
+            return
         case '*'
-            if test -n "$choice" && string match -qr '^[0-9]+$' $choice
-                set selected_index $choice
-                if test $selected_index -ge 1 && test $selected_index -le (count $kernel_list)
-                    set selected_kernel $kernel_list[$selected_index]
-                    set name (echo $selected_kernel | cut -d' ' -f1)
-
-                    # Проверяем что это не активное ядро
-                    if string match -q "*$name*" $current
-                        echo $(set_color red)"ОШИБКА: Это активное ядро! Нельзя удалять!"$(set_color normal)
-                        return 1
-                    end
-
-                    read -l -P "Удалить $selected_kernel? (y/N): " confirm
-                    if test "$confirm" = "y" -o "$confirm" = "Y"
-                        echo "Удаление $name..."
-                        sudo pacman -Rns $name $name-headers
-                        sudo rm -f /boot/vmlinuz-$name /boot/initramfs-$name*.img 2>/dev/null
-                        sudo grub-mkconfig -o /boot/grub/grub.cfg
-                        echo "Готово!"
-                    else
-                        echo "Отмена."
-                    end
+            if string match -q '^[0-9]+$' $choice; and test $choice -ge 1; and test $choice -le (count $kernels)
+                set -l selected_kernel (echo $kernels[$choice] | awk '{print $1}')
+                # Check it's not the active kernel
+                if string match -q "*$current*" $selected_kernel
+                    echo $(set_color red)"ERROR: This is the active kernel! Cannot remove!"$(set_color normal)
+                    return 1
+                end
+                read -l -P "Remove $selected_kernel? (y/N): " confirm
+                if test "$confirm" = y; or test "$confirm" = Y
+                    echo "Removing $selected_kernel..."
+                    sudo pacman -R $selected_kernel
+                    echo "Done!"
                 else
-                    echo "Неверный номер."
+                    echo "Aborted."
                 end
             else
-                echo "Неверный выбор."
+                echo "Invalid choice."
             end
     end
 end

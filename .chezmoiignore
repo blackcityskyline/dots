@@ -8,3 +8,6 @@ setup-ananicy.sh
 # /.config из-за dot_config/. Применяются отдельно: setup-ananicy.sh
 # (для ananicy) — остальное вручную/rsync.
 etc
+
+# graphify: локальная база, не dotfile
+graphify-out

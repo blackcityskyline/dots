@@ -1,0 +1,18 @@
+[Unit]
+Description=edgepad touchpad edge gesture daemon (config per session)
+Documentation=https://github.com/assembledev/edgepad
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/edgepad-session
+ExecReload=/bin/kill -USR1 $MAINPID
+Restart=on-failure
+RestartSec=1s
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# edgepad's own loop is cheap, but it still has to be *scheduled* promptly to
+# forward touchpad events without perceptible lag. CPUWeight raises its share
+# of CPU time within the user's cgroup hierarchy without needing root.
+CPUWeight=10000
+
+[Install]
+WantedBy=default.target

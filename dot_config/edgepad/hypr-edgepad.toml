@@ -6,7 +6,7 @@ left_edge_width = 0.04
 right_edge_width = 0.02
 top_edge_width = 0.06
 bottom_edge_width = 0.08
-tap_min_duration_ms = 100
+tap_min_duration_ms = 40
 swipe_min_distance = 0.05
 
 # Suppress edge gestures/sliders for a short window after a real keystroke,
@@ -29,7 +29,7 @@ down = ["wpctl", "set-volume", "@DEFAULT_SINK@", "1%-"]
 [[gestures]]
 zone = "top"
 direction = "left"
-action = ["vicinae", "vicinae://launch/@brpaz/store.vicinae.brotab/tabs-list"]
+action = ["vicinae", "vicinae://launch/@black/brotab/tabs-list"]
 [[gestures]]
 zone = "bottom"
 direction = "left"
@@ -37,11 +37,11 @@ action =  ["noctalia", "msg", "plugin", "alexander/screen-toolkit:service", "all
 [[gestures]]
 zone = "top"
 direction = "right"
-action = ["hyprctl", "eval", "hl.plugin.gloview.alttab()"]
+action = ["hyprctl", "eval", "hl.plugin.hyprview.all()"]
 [[gestures]]
 zone = "bottom"
 direction = "right"
-action = ["hyprctl", "eval", "hl.plugin.gloview.toggle()"]
+action = ["hyprctl", "eval", "hl.plugin.hyprview.one()"]
 [[gestures]]
 zone = "top"
 direction = "tap"
@@ -58,3 +58,64 @@ action = ["noctalia", "msg", "panel-toggle", "control-center"]
 # zone = "right"
 # direction = "tap"
 # action = ["vicinae", "toggle"]
+
+# --- Multi-finger test actions (notify-send) -----------------------------
+# The finger count is verified: the pad reports 2, 3 and 4 fingers correctly, so
+# these bindings are back to notifications. Only one finger has to start inside
+# the edge band, and the swipe is horizontal along it; `fingers` counts every
+# finger on the touchpad while that finger is down. A gesture fires once per
+# finger that started in the band, so a three-finger swipe shows three copies.
+# Remove these after testing.
+[[gestures]]
+zone = "top"
+direction = "left"
+fingers = 2
+action = ["notify-send", "edgepad test", "top: 2 fingers left"]
+[[gestures]]
+zone = "top"
+direction = "left"
+fingers = 3
+action = ["notify-send", "edgepad test", "top: 3 fingers left"]
+[[gestures]]
+zone = "top"
+direction = "right"
+fingers = 2
+action = ["notify-send", "edgepad test", "top: 2 fingers right"]
+[[gestures]]
+zone = "top"
+direction = "right"
+fingers = 3
+action = ["notify-send", "edgepad test", "top: 3 fingers right"]
+[[gestures]]
+zone = "bottom"
+direction = "left"
+fingers = 2
+action = ["notify-send", "edgepad test", "bottom: 2 fingers left"]
+[[gestures]]
+zone = "bottom"
+direction = "left"
+fingers = 3
+action = ["notify-send", "edgepad test", "bottom: 3 fingers left"]
+[[gestures]]
+zone = "bottom"
+direction = "right"
+fingers = 2
+action = ["notify-send", "edgepad test", "bottom: 2 fingers right"]
+[[gestures]]
+zone = "bottom"
+direction = "right"
+fingers = 3
+action = ["notify-send", "edgepad test", "bottom: 3 fingers right"]
+# DIAGNOSTIC: every 3-finger tap anywhere logs what the engine saw.
+# Remove together with the other test bindings.
+[[gestures]]
+zone = "pad"
+direction = "tap"
+fingers = 3
+action = { log = true }
+# Whole-pad tap: works anywhere, and the pointer still receives the contacts.
+[[gestures]]
+zone = "pad"
+direction = "double-tap"
+fingers = 3
+action = ["notify-send", "edgepad test", "3 fingers double-tap (anywhere)"]

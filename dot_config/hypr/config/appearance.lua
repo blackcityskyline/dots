@@ -10,15 +10,21 @@ hl.config({
 		gaps_in = 4,
 		gaps_out = 6,
 		border_size = 0,
-		layout = "dwindle",
+		layout = (function()
+			local f = io.open(os.getenv("HOME") .. "/.cache/hypr/layout-state", "r")
+			if f then
+				local v = f:read("*a"):match("^%s*(.-)%s*$")
+				f:close()
+				if v == "scrolling" or v == "dwindle" then
+					return v
+				end
+			end
+			return "dwindle"
+		end)(),
 		resize_on_border = true,
-		extend_border_grab_area = 20,
+		extend_border_grab_area = 9,
 		hover_icon_on_border = true,
 		allow_tearing = false,
-		col = {
-			active_border = "rgb(565f89)", -- Active window border (blue-grey)
-			inactive_border = "rgb(2E2E34)", -- Inactive window border (dark grey)
-		},
 	},
 })
 
@@ -30,7 +36,7 @@ hl.config({
 	decoration = {
 		rounding = 12,
 		active_opacity = 1,
-		inactive_opacity = 0.80,
+		inactive_opacity = 1,
 
 		shadow = {
 			enabled = true,
@@ -42,11 +48,11 @@ hl.config({
 
 		blur = {
 			enabled = true,
-			size = 3,
-			passes = 1,
+			size = 5,
+			passes = 3,
 			new_optimizations = true,
-			xray = true,
-			ignore_opacity = false,
+			xray = false,
+			ignore_opacity = true,
 			noise = 0,
 			contrast = 1.0,
 			brightness = 1.0,
@@ -57,10 +63,10 @@ hl.config({
 			special = false,
 		},
 
-		dim_inactive = true,
+		dim_inactive = false,
 		dim_strength = 0.10,
 		dim_special = 0.3,
-		dim_around = 0.5,
+		dim_around = 0.6,
 	},
 })
 
@@ -73,7 +79,6 @@ hl.config({
 		smart_split = false, -- Disabled for performance
 		smart_resizing = false,
 		permanent_direction_override = false,
-		special_scale_factor = 0.96,
 		split_width_multiplier = 1.2,
 		use_active_for_splits = true,
 		force_split = 2,

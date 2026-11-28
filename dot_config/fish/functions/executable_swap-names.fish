@@ -1,6 +1,6 @@
 function sw --description 'Swap two filenames'
     if test (count $argv) -ne 2
-        echo "❌ Usage: sw file1 file2"
+        echo "Usage: sw file1 file2"
         return 1
     end
 
@@ -8,11 +8,11 @@ function sw --description 'Swap two filenames'
     set file2 $argv[2]
 
     if not test -e "$file1"
-        echo "❌ File '$file1' does not exist"
+        echo "File '$file1' does not exist"
         return 1
     end
     if not test -e "$file2"
-        echo "❌ File '$file2' does not exist"
+        echo "File '$file2' does not exist"
         return 1
     end
 
@@ -22,11 +22,10 @@ function sw --description 'Swap two filenames'
     and mv "$tmp" "$file2"
 
     if test $status -eq 0
-        echo "✅ Files successfully swapped:"
+        echo "Files swapped:"
         echo "   '$file1' <-> '$file2'"
     else
-        echo "❌ Error swapping files"
-        # Try to restore if temporary file is left
+        echo "Error swapping files"
         if test -e "$tmp"
             mv "$tmp" "$file1" 2>/dev/null
         end

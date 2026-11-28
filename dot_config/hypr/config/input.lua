@@ -11,7 +11,7 @@ hl.config({
 		-- kb_options = "grp:win_space_toggle",
 
 		follow_mouse = 1,
-		mouse_refocus = false,
+		mouse_refocus = true,
 		float_switch_override_focus = 2,
 		sensitivity = 0.2,
 		accel_profile = "flat",

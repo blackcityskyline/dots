@@ -1,0 +1,58 @@
+#!/bin/sh
+# edgepad-session: run the edgepad daemon with the config of the active desktop
+# session. The config is selected from ~/.config/edgepad by the session name in
+# the user manager environment (XDG_CURRENT_DESKTOP, imported at session start),
+# so one systemd unit serves every WM/DE:
+#
+#   Hyprland -> hypr-edgepad.toml   (alias: hyprland -> hypr)
+#   sway     -> sway-edgepad.toml
+#   <other>  -> <desktop>-edgepad.toml
+#
+# The daemon persists across logouts (Linger=yes), so this wrapper watches the
+# manager environment and restarts the daemon when the session changes, and
+# respawns it if it dies. This wrapper is the unit's main process; the unit
+# uses Type=simple and forwards reload as SIGUSR1 (HUP goes to the daemon).
+set -u
+dir="$HOME/.config/edgepad"
+bin="$HOME/.local/bin/edgepad"
+interval=5
+daemon_pid=""
+
+shutdown() {
+    [ -n "$daemon_pid" ] && kill "$daemon_pid" 2>/dev/null
+    exit 0
+}
+reload() {
+    [ -n "$daemon_pid" ] && kill -HUP "$daemon_pid" 2>/dev/null
+}
+trap shutdown TERM INT
+trap reload USR1
+
+pick_cfg() {
+    desktop=$(systemctl --user show-environment | sed -n 's/^XDG_CURRENT_DESKTOP=//p' | cut -d: -f1 | tr '[:upper:]' '[:lower:]')
+    case "$desktop" in
+        "") return 1 ;;                      # no session yet; keep waiting
+        hyprland) desktop=hypr ;;
+    esac
+    for f in "$dir/$desktop"-*.toml; do
+        [ -f "$f" ] && { printf '%s\n' "$f"; return 0; }
+    done
+    return 1
+}
+
+cfg=""
+while :; do
+    new=$(pick_cfg || true)
+    alive=0
+    [ -n "$daemon_pid" ] && kill -0 "$daemon_pid" 2>/dev/null && alive=1
+    if [ -n "$new" ] && { [ "$new" != "$cfg" ] || [ "$alive" = 0 ]; }; then
+        if [ "$alive" = 1 ]; then
+            kill "$daemon_pid" 2>/dev/null
+            wait "$daemon_pid" 2>/dev/null
+        fi
+        cfg=$new
+        "$bin" daemon --config "$cfg" &
+        daemon_pid=$!
+    fi
+    sleep "$interval"
+done

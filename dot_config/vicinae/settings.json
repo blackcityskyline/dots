@@ -10,29 +10,35 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
-   "close_on_focus_loss": true,
+   "close_on_focus_loss": false,
+   "pop_on_backspace": false,
    "activate_on_single_click": true,
    "wrap_navigation": true,
    "escape_key_behavior": "",
    "favicon_service": "google",
+   "keybinding": "vim",
+   "tray": {
+      "enabled": false
+   },
    "global_shortcuts": {
-      "toggle": ""
+      "toggle": "F11"
    },
    "font": {
       "rendering": "native",
       "normal": {
-         "family": "Noto Sans"
+         "family": "Noto Sans",
+         "size": 12
       }
    },
    "theme": {
       "dark": {
-         "name": "noctalia",
-         "icon_theme": "Papirus"
+         "name": "dch",
+         "icon_theme": "MacTahoe-green-dark"
       }
    },
    "launcher_window": {
       "rounding": 28,
-      "opacity": 0.8,
+      "opacity": 0.5,
       "client_side_decorations": {
          "enabled": true,
          "rounding": 12,
@@ -45,20 +51,21 @@
       "layer_shell": {
          "enabled": true
       },
-      "material": "blur"
+      "material": "none"
    },
    "keybinds": {
       "action.move-up": "control+shift+ARROWUP",
       "toggle-action-panel": "control+B"
    },
    "favorites": [
+      "@dagimg-dot/wifi-commander:manage-saved-networks",
+      "@Gelei/store.vicinae.bluetooth:devices",
       "applications:thunar",
       "applications:io.elementary.files",
       "@botkooper/power-profile:power-profile",
-      "@Gelei/store.vicinae.bluetooth:devices",
       "@dagimg-dot/store.vicinae.wifi-commander:manage-saved-networks",
       "@Keyruu/store.raycast.zen-browser:new-tab",
-      "@brpaz/store.vicinae.brotab:tabs-list",
+      "@black/brotab:tabs-list",
       "applications:zen",
       "@c4n4m1/store.vicinae.zoxide-recent-directories:recent-directories",
       "@leonkohli/store.vicinae.process-manager:processes",
@@ -72,130 +79,67 @@
       "clipboard:history"
    ],
    "providers": {
-      "@Gelei/store.vicinae.bluetooth": {
+      "@Gelei/bluetooth": {
          "entrypoints": {
             "bluetooth-off": {
-               "alias": "bt off"
+               "alias": "btoff"
             },
             "bluetooth-on": {
-               "alias": "bt on"
+               "alias": "bton"
             },
             "devices": {
                "alias": "bt"
             },
+            "discoverable": {
+               "alias": "btd"
+            },
             "scan": {
-               "alias": "bt scan"
+               "alias": "bts"
             }
          }
       },
-      "@Keyruu/store.raycast.zen-browser": {
+      "@HarshNarayanJha/timer": {
          "preferences": {
-            "aiSearchHistoryLimitResults": "50",
-            "limitResults": "50",
-            "newTabShortcut": "command t",
-            "profileDirectorySuffix": "~/.zen",
-            "searchEngine": "DuckDuckGo",
-            "profilesDirectory": "/home/black/.zen/1pstlpwy.black"
-         },
-         "entrypoints": {
-            "new-tab": {
-               "alias": "g"
-            }
-         }
-      },
-      "@asubbotin/store.raycast.shell": {
-         "preferences": {
-            "arguments_terminal": false,
-            "arguments_terminal_type": "kitty"
+            "presets": "5m Tea, 25m Pomodoro",
+            "soundRepeat": "until_disabled"
          },
          "entrypoints": {
             "index": {
-               "alias": "sh"
+               "alias": "ti"
             }
          }
       },
-      "@aurelleb/store.vicinae.wallhaven": {
+      "@black/audio-control": {
          "entrypoints": {
-            "downloaded-wallpapers": {
-               "alias": "whd"
+            "configuration": {
+               "alias": "acc"
             },
-            "search-wallpapers": {
-               "alias": "whs"
+            "inputDevices": {
+               "alias": "aci"
+            },
+            "outputDevices": {
+               "alias": "aco"
+            },
+            "outputPresets": {
+               "alias": "acp",
+               "enabled": true
+            },
+            "playback": {
+               "alias": "acp"
+            },
+            "recording": {
+               "alias": "acr"
             }
          }
       },
-      "@botkooper/power-tuner": {
+      "@black/bitwarden": {
          "preferences": {
-            "backend": "tlpctl"
-         }
-      },
-      "@brpaz/store.vicinae.brotab": {
-         "preferences": {
-            "brotabPath": "/home/black/.local/bin/brotab"
-         },
-         "entrypoints": {
-            "tabs-list": {
-               "alias": "t"
-            }
-         }
-      },
-      "@c4n4m1/store.vicinae.zoxide-recent-directories": {
-         "preferences": {
-            "application": "nautilus"
-         },
-         "entrypoints": {
-            "recent-directories": {
-               "alias": "cd"
-            }
-         }
-      },
-      "@dagimg-dot/store.vicinae.wifi-commander": {
-         "preferences": {
-            "network-cli-tool": "nmcli"
-         },
-         "entrypoints": {
-            "manage-saved-networks": {
-               "alias": "nw wifi sn"
-            },
-            "restart-wifi": {
-               "alias": "nw wifi rs"
-            },
-            "scan-wifi": {
-               "alias": "nw wifi sc"
-            },
-            "toggle-wifi-off": {
-               "alias": "nw wifi off"
-            },
-            "toggle-wifi-on": {
-               "alias": "nw wifi on"
-            }
-         }
-      },
-      "@gebeto/store.raycast.translate": {
-         "entrypoints": {
-            "instant-translate-copy": {
-               "enabled": false
-            },
-            "instant-translate-paste": {
-               "enabled": false
-            },
-            "instant-translate-view": {
-               "enabled": false
-            },
-            "translate-form": {
-               "enabled": false
-            }
-         }
-      },
-      "@jomifepe/store.raycast.bitwarden": {
-         "preferences": {
+            "serverUrl": "",
+            "syncOnLaunch": true,
             "fetchFavicons": true,
             "repromptIgnoreDuration": "-1",
-            "serverUrl": "",
-            "shouldCacheVaultItems": true,
-            "syncOnLaunch": true,
             "windowActionOnCopy": "close",
-            "cliPath": "/usr/bin/bw"
+            "shouldCacheVaultItems": true
          },
          "entrypoints": {
             "authenticator": {
@@ -207,9 +151,6 @@
             "create-login": {
                "alias": "bwcl"
             },
-            "create-send": {
-               "alias": "bws"
-            },
             "generate-password": {
                "alias": "bwg"
             },
@@ -217,114 +158,441 @@
                "alias": "bwgq"
             },
             "lock-vault": {
-               "alias": "bwl"
+               "alias": "bwlc"
             },
             "logout-vault": {
                "alias": "bwlo"
             },
-            "receive-send": {
-               "alias": "bwrs"
-            },
             "search": {
                "alias": "bws"
-            },
-            "search-sends": {
-               "alias": "bwss"
             }
          }
       },
-      "@local/ytmusic": {
+      "@black/brotab": {
+         "entrypoints": {
+            "bookmarks": {
+               "alias": "brob"
+            },
+            "clear-history": {
+               "alias": "broc"
+            },
+            "closed-tabs": {
+               "alias": "bror"
+            },
+            "notes": {
+               "alias": "bron"
+            },
+            "search-history": {
+               "alias": "broh"
+            },
+            "tabs-list": {
+               "alias": "brot"
+            }
+         }
+      },
+      "@black/custom-store": {
          "preferences": {
-            "headers_path": "~/.config/ytmusicapi/headers.json",
-            "mpv_extra_args": "",
-            "mpv_mode": "audio_only",
-            "use_config": true,
-            "ytdlp_extra_args": ""
+            "repository": "~/dev/me/vicinae-extensions"
+         }
+      },
+      "@black/doris": {
+         "entrypoints": {
+            "search": {
+               "alias": "dor"
+            }
+         }
+      },
+      "@black/downloads-manager": {
+         "preferences": {
+            "deletionBehavior": "trash",
+            "downloadsFolder": "/home/black/Downloads",
+            "lastestDownloadOrder": "modifiedTime",
+            "showDeletingFilename": true
          },
          "entrypoints": {
-            "index": {
-               "alias": "mus"
-            }
-         }
-      },
-      "@nikbpetrov/store.vicinae.it-tools": {
-         "entrypoints": {
-            "it-tools-command": {
-               "enabled": false
-            }
-         }
-      },
-      "@ozer-01/store.vicinae.aria2-manager": {
-         "entrypoints": {
-            "index": {
-               "alias": "ar"
+            "copy-latest-download": {
+               "alias": "cldown"
             },
-            "quick-add": {
-               "alias": "qar"
-            }
-         }
-      },
-      "@sameoldlab/store.vicinae.fuzzy-files": {
-         "entrypoints": {
-            "find": {
-               "alias": "fzf"
-            }
-         }
-      },
-      "@thomas/store.raycast.downloads-manager": {
-         "entrypoints": {
+            "delete-latest-download": {
+               "alias": "dldown"
+            },
+            "manage-downloads": {
+               "alias": "mldown"
+            },
+            "open-latest-download": {
+               "alias": "oldown"
+            },
+            "paste-latest-download": {
+               "alias": "pldown"
+            },
             "show-latest-download": {
-               "alias": "down"
+               "alias": "sldown"
             }
          }
       },
-      "@thomaslombart/store.raycast.github": {
+      "@black/git-repos": {
          "preferences": {
-            "defaultSearchTerms": "author:@me",
-            "includeTeamReviewRequests": true,
-            "isOpenInBrowser": false,
-            "repositoryCloneProtocol": "https",
-            "repositoryFilterMode": "all"
+            "repoScanPath": "~/dev",
+            "repoScanDepth": "3",
+            "includeSubmodules": false,
+            "searchKeys": "name",
+            "openWith1": "dev.duxlabs.files.desktop",
+            "openWith2": "dev.zed.Zed.desktop",
+            "openWith3": "nvim.desktop",
+            "openWith4": "",
+            "openWith5": "",
+            "openWith1Custom": "",
+            "openWith2Custom": "",
+            "openWith3Custom": "",
+            "openWith4Custom": "",
+            "openWith5Custom": ""
+         }
+      },
+      "@black/github": {
+         "preferences": {
+            "cloneDirectory": "~/dev/clone",
+            "defaultEditor": "zed",
+            "defaultRepositoryScope": "mine",
+            "includeArchived": true,
+            "includeForks": true,
+            "numberOfResults": "50"
          },
          "entrypoints": {
-            "create-issue": {
-               "enabled": false
-            },
-            "my-issues": {
-               "alias": "ghi",
-               "preferences": {
-                  "showAssigned": true,
-                  "showCreated": true,
-                  "showMentioned": true,
-                  "showRecentlyClosed": true
-               }
-            },
-            "my-pull-requests": {
-               "alias": "ghpr"
-            },
-            "my-starred-repositories": {
-               "alias": "ghs stars"
+            "my-repositories": {
+               "alias": "ghr"
             },
             "notifications": {
                "alias": "ghn"
             },
-            "search-discussions": {
-               "enabled": true
+            "search-issues": {
+               "alias": "ghsi"
             },
-            "workflow-runs": {
-               "enabled": false
+            "search-repositories": {
+               "alias": "ghs"
             }
          }
       },
-      "@vimtor/store.raycast.video-downloader": {
+      "@black/google-translate": {
          "preferences": {
-            "autoLoadUrlFromClipboard": false,
-            "autoLoadUrlFromSelectedText": false,
-            "cookiesFromBrowser": "brave",
-            "downloadPath": "~/Downloads",
-            "enableBrowserExtensionSupport": false,
-            "forceIpv4": false,
-            "homebrewPath": "/opt/homebrew/bin/brew"
+            "autoInput": true,
+            "defaultAction": "copy",
+            "lang1": "ru",
+            "lang2": "en",
+            "langFrom": "auto",
+            "prioritizeCrossLanguage": false
+         },
+         "entrypoints": {
+            "instant-translate-copy": {
+               "alias": "gtic"
+            },
+            "instant-translate-paste": {
+               "alias": "gtip"
+            },
+            "instant-translate-view": {
+               "alias": "gtiv"
+            },
+            "quick-translate": {
+               "alias": "gtrq"
+            },
+            "translate": {
+               "alias": "gtr"
+            },
+            "translate-form": {
+               "alias": "gtrf"
+            }
+         }
+      },
+      "@black/hypr": {
+         "preferences": {
+            "borderSize": "1",
+            "tintRole": "primary",
+            "duotoneShadows": "outline",
+            "duotoneHighlights": "primary",
+            "colorblindType": "deutan"
+         },
+         "entrypoints": {
+            "hyprimate": {
+               "alias": "ima"
+            }
+         }
+      },
+      "@black/iskra": {
+         "preferences": {
+            "screenshot_tool": "auto",
+            "capture_order": "hyprcapture,noctalia,grimblast,grim,gnome-screenshot,spectacle,flameshot,maim,scrot,screencapture,screenshot-desktop",
+            "post_capture": "vicinae",
+            "annotation_tool": "auto",
+            "annotation_order": "hyprcapture,noctalia,satty,swappy,gradia,spectacle,gimp,pinta,mspaint",
+            "annotation_flow": "notify",
+            "screenshot_path": "~/Pictures/Screenshots",
+            "copy_to_clipboard": true,
+            "save_to_file": true,
+            "subfolder_format": "%d-%m-%Y",
+            "filename_format": "Screenshot_%d-%m-%Y_%H-%M-%S",
+            "autoclose_vicinae": false
+         }
+      },
+      "@black/lastfm": {
+         "preferences": {
+            "period": "1month",
+            "username": "averageenj0yer",
+            "limit": "24"
+         },
+         "entrypoints": {
+            "albums": {
+               "alias": "lfta"
+            },
+            "artists": {
+               "alias": "lfta"
+            },
+            "browse": {
+               "alias": "lfb"
+            },
+            "combined": {
+               "alias": "lfto"
+            },
+            "now-playing": {
+               "alias": "lfnow"
+            },
+            "recent": {
+               "alias": "lfr"
+            },
+            "songs": {
+               "alias": "lfto"
+            }
+         }
+      },
+      "@black/monochrome": {
+         "preferences": {
+            "player": "mpv",
+            "playerArgs": "",
+            "playerWindow": false
+         }
+      },
+      "@black/player-pilot": {
+         "entrypoints": {
+            "player-pilot": {
+               "alias": "play"
+            }
+         }
+      },
+      "@black/quick-notes": {
+         "preferences": {
+            "fileLocation": "/home/black/Documents/Notes/Quick"
+         }
+      },
+      "@black/shell-history": {
+         "preferences": {
+            "terminal": "foot"
+         },
+         "entrypoints": {
+            "history": {
+               "alias": "shh"
+            }
+         }
+      },
+      "@black/shutdown-timer": {
+         "entrypoints": {
+            "timer": {
+               "alias": "sdtime"
+            }
+         }
+      },
+      "@black/tempmail": {
+         "entrypoints": {
+            "check-mail": {
+               "alias": "tmpc"
+            },
+            "mailbox": {
+               "alias": "tmpo"
+            },
+            "reset": {
+               "alias": "tmpr"
+            }
+         }
+      },
+      "@black/timezones": {
+         "preferences": {
+            "timeFormat": "system",
+            "copyTemplate": "{time} {code} ({abbr})",
+            "copySeparator": " / ",
+            "showLocalRow": false,
+            "sortOrder": "manual",
+            "businessHours": "9-18",
+            "shoulderHours": "7-21",
+            "colorBusiness": "",
+            "colorShoulder": "",
+            "colorOff": "",
+            "stripColorBusiness": "",
+            "stripColorShoulder": "",
+            "stripColorOff": "",
+            "locationsFile": ""
+         },
+         "entrypoints": {
+            "convert": {
+               "alias": "tzc"
+            },
+            "in-the-time-zone": {
+               "alias": "tzt"
+            },
+            "manage-locations": {
+               "alias": "tzl"
+            },
+            "market-hours": {
+               "alias": "tzm"
+            }
+         }
+      },
+      "@black/todo-list": {
+         "entrypoints": {
+            "index": {
+               "alias": "td"
+            }
+         }
+      },
+      "@black/vectis": {
+         "entrypoints": {
+            "gpu-mode": {
+               "alias": "vpg"
+            },
+            "set-balanced": {
+               "alias": "vpb"
+            },
+            "set-performance": {
+               "alias": "vpf"
+            },
+            "set-powersave": {
+               "alias": "vps"
+            },
+            "vectis": {
+               "alias": "vpm"
+            }
+         }
+      },
+      "@black/vim-bro": {
+         "entrypoints": {
+            "index": {
+               "alias": "vimb"
+            }
+         }
+      },
+      "@black/wallhaven": {
+         "preferences": {
+            "downloadDir": "/home/black/Pictures/wallpapers/wallhaven",
+            "sfwOnly": false,
+            "backend": "auto"
+         }
+      },
+      "@black/weather-fox": {
+         "entrypoints": {
+            "weather": {
+               "alias": "wet"
+            }
+         }
+      },
+      "@black/webapp-maker": {
+         "preferences": {
+            "browserBackend": "helium",
+            "envFile": ""
+         },
+         "entrypoints": {
+            "create": {
+               "alias": "webapp"
+            },
+            "manage": {
+               "alias": "webappm"
+            }
+         }
+      },
+      "@black/ytmusic": {
+         "preferences": {
+            "cookiesFile": "~/.local/share/sonora/accounts/youtube/credentials.json",
+            "authUser": "0",
+            "player": "mpv",
+            "playerArgs": "",
+            "downloadDir": "~/Music/YouTube Music",
+            "playerWindow": true,
+            "backend": "daemon",
+            "daemonCommand": "/home/black/.cargo/bin/ytmusicd"
+         },
+         "entrypoints": {
+            "browse": {
+               "alias": "ytm music"
+            },
+            "now-playing": {
+               "alias": "ytm music now "
+            },
+            "play-latest": {
+               "alias": "ytm music latest"
+            }
+         }
+      },
+      "@dagimg-dot/wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         },
+         "entrypoints": {
+            "create-hotspot": {
+               "alias": "nwch"
+            },
+            "manage-saved-networks": {
+               "alias": "nw"
+            },
+            "restart-wifi": {
+               "alias": "nwre"
+            },
+            "scan-wifi": {
+               "alias": "nwsc"
+            },
+            "toggle-wifi-off": {
+               "alias": "nwof"
+            },
+            "toggle-wifi-on": {
+               "alias": "nwon"
+            }
+         }
+      },
+      "@lufimio/gpu-screen-recorder": {
+         "entrypoints": {
+            "main": {
+               "alias": "gpusr"
+            },
+            "save-instant-replay": {
+               "alias": "savegpusr"
+            },
+            "start-instant-replay": {
+               "alias": "stingpusr"
+            },
+            "start-recording": {
+               "alias": "startgpusr"
+            },
+            "stop-recording": {
+               "alias": "stopgpusr"
+            },
+            "toggle-recording": {
+               "alias": "tggpusr"
+            }
+         }
+      },
+      "@selfxplanatorium/store.vicinae.fff-search": {
+         "preferences": {
+            "roots": "~",
+            "editorInTerminal": false,
+            "showPreview": true,
+            "followSymlinks": false
+         }
+      },
+      "ai": {
+         "preferences": {
+            "providers": {
+               "opencode": {
+                  "type": "opencode",
+                  "fields": {}
+               }
+            },
+            "defaultModel": "openrouter:inclusionai/ling-3.2-flash:free",
+            "instructions": "",
+            "enableTools": true
          }
       },
       "applications": {
@@ -337,20 +605,29 @@
             ]
          },
          "entrypoints": {
+            "YouTube Music (WebApp)": {
+               "alias": "wytm"
+            },
+            "ai.opencode": {
+               "alias": "oc"
+            },
             "alacritty": {
                "alias": "ala"
             },
-            "bitwarden": {
-               "alias": "bw"
+            "appimagelaunchersettings": {
+               "enabled": false
             },
-            "btop": {
-               "alias": "top"
+            "bitwarden": {
+               "alias": "bwd"
             },
             "com.github.th-ch.youtube-music": {
                "alias": "pear"
             },
             "com.github.wwmm.easyeffects": {
                "alias": "ee"
+            },
+            "de.haeckerfelix.Fragments": {
+               "alias": "fg torrents"
             },
             "foot": {
                "alias": "foo"
@@ -364,6 +641,9 @@
             "kitty": {
                "alias": "ki"
             },
+            "localsend": {
+               "alias": "locsen"
+            },
             "nemo": {
                "alias": "fm"
             },
@@ -376,6 +656,9 @@
             "nwg-look": {
                "alias": "gtk"
             },
+            "obsidian": {
+               "alias": "obs"
+            },
             "org.gnome.Nautilus": {
                "alias": "nautilus"
             },
@@ -385,8 +668,14 @@
             "org.pulseaudio.pavucontrol": {
                "alias": "pavu"
             },
+            "org.qbittorrent.qBittorrent": {
+               "alias": "qb torrents"
+            },
             "pcmanfm": {
                "alias": "pcmanfm"
+            },
+            "pipfarm": {
+               "alias": "pf"
             },
             "qt5ct": {
                "alias": "qt5ct"
@@ -397,11 +686,14 @@
             "thunar": {
                "alias": "fm"
             },
+            "tradingview-webapp": {
+               "alias": "tv"
+            },
             "wallhaven": {
                "alias": "whn"
             },
             "wiremix": {
-               "alias": "wm"
+               "alias": "wmix"
             },
             "youtube-music": {
                "alias": "ytm"
@@ -436,22 +728,71 @@
             "documentation": {
                "enabled": false
             },
+            "inspect-local-storage": {
+               "enabled": true
+            },
+            "oauth-token-store": {
+               "enabled": true
+            },
+            "search-builtin-icons": {
+               "enabled": true
+            },
+            "search-tray": {
+               "alias": "tray"
+            },
+            "settings": {
+               "alias": "sets"
+            },
             "sponsor": {
                "enabled": false
+            },
+            "store": {
+               "alias": "store"
             }
          }
       },
       "files": {
+         "enabled": true,
          "preferences": {
             "autoIndexing": false,
-            "excludedIndexingPaths": [],
+            "excludedIndexingPaths": [
+               "/home/black/Documents/xox"
+            ],
             "indexingPaths": [
-               "/home/black"
+               "/home/black",
+               "/var",
+               "/usr",
+               "/root",
+               "/etc",
+               "/home/black/Downloads",
+               "/home/black/Pictures",
+               "/home/black/Videos",
+               "/home/black/.config",
+               "/home/black/dev",
+               "/home/black/bin",
+               "/home/black/Documents/trading"
             ]
          },
          "entrypoints": {
             "search": {
                "alias": "fd"
+            }
+         }
+      },
+      "media": {
+         "entrypoints": {
+            "play-pause": {
+               "alias": "pp"
+            },
+            "toggle-mute": {
+               "alias": "mu"
+            }
+         }
+      },
+      "power": {
+         "entrypoints": {
+            "reboot": {
+               "enabled": true
             }
          }
       },
@@ -461,7 +802,8 @@
             "customDirs": [
                "/home/black/git/personal/twtv",
                "/home/black/bin/noctalia",
-               "/home/black/bin/hypr"
+               "/home/black/bin/hypr",
+               "/home/black/bin/others"
             ]
          },
          "entrypoints": {
@@ -495,6 +837,9 @@
             "noctalia-nightshift": {
                "alias": "ns"
             },
+            "noctalia-screen-toolkit": {
+               "alias": "sct"
+            },
             "noctalia-screenshot-reg": {
                "alias": "reg"
             },
@@ -506,10 +851,16 @@
       "shortcuts": {
          "entrypoints": {
             "sct-2aae8029f3b6": {
-               "alias": "ytm"
+               "alias": "ytz"
+            },
+            "sct-30e8cd011907": {
+               "alias": "mail"
             },
             "sct-32d8a798e330": {
                "alias": "d"
+            },
+            "sct-4e2994fad7e7": {
+               "alias": "ds"
             },
             "sct-5ebaf4f6babf": {
                "alias": "tj"
@@ -517,8 +868,14 @@
             "sct-6662f074fd4b": {
                "alias": "eur"
             },
+            "sct-6736bed20910": {
+               "alias": "gpt"
+            },
             "sct-6cb2c15c7b31": {
                "alias": "g"
+            },
+            "sct-6dea0991fe52": {
+               "alias": "protmail"
             },
             "sct-795deaa204d4": {
                "alias": "cl"
@@ -535,11 +892,20 @@
             "sct-94911192effb": {
                "alias": "ds"
             },
+            "sct-9fb3947dd0fe": {
+               "alias": "gm"
+            },
             "sct-bd7cfc8e3efd": {
                "alias": "ytw"
             },
+            "sct-c7cac36abcc9": {
+               "alias": "rd"
+            },
             "sct-db554f6a6346": {
                "alias": "gpt"
+            },
+            "sct-dfb70f897d43": {
+               "alias": "cl"
             },
             "sct-e089c98c6f03": {
                "alias": "gm"
@@ -559,6 +925,38 @@
             "layout": "us",
             "prePasteDelay": "0",
             "undo": true
+         },
+         "entrypoints": {
+            "manage": {
+               "alias": "snips"
+            }
+         }
+      },
+      "system": {
+         "entrypoints": {
+            "browse-apps": {
+               "enabled": true
+            },
+            "run": {
+               "alias": "run",
+               "preferences": {
+                  "default-action": "run-in-terminal"
+               }
+            },
+            "set-default-terminal": {
+               "enabled": false
+            },
+            "volume-down": {
+               "enabled": false
+            },
+            "volume-up": {
+               "enabled": false
+            }
+         },
+         "tools": {
+            "bash": {
+               "policy": "allow"
+            }
          }
       },
       "wm": {

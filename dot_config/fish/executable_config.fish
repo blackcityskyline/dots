@@ -2,19 +2,24 @@
 source ~/.config/fish/functions/navigation.fish
 source ~/.config/fish/functions/swap-names.fish
 # source ~/.config/fish/conf.d/tokyonight_night.fish
-# starship init fish | source
-zoxide init fish | source
-thefuck --alias | source
 export QT_QPA_PLATFORMTHEME=qt6ct
 
 ## Functions
 
 # Greeting
 set -g fish_greeting ""
-greeting
 
 # Set nvim as sudoedit
 set -gx SUDO_EDITOR nvim
+
+# Each `alias` below costs fish ~0.9 ms to define, so this file costs ~150 ms
+# per shell and a color repaint spawns ~40 short ones. Keep the things meant
+# for a person typing out of every non-interactive shell.
+if status is-interactive
+    source ~/.config/fish/colors.fish
+    zoxide init fish | source
+    greeting
+end
 
 # Reef bash full compatibility
 # if type -q reef
@@ -23,16 +28,18 @@ set -gx SUDO_EDITOR nvim
 
 ## Useful aliases
 
+if status is-interactive
+
 # Replace ls with eza
-alias lss='eza -al --color=always --group-directories-first --icons' # preferred listing
 alias la='eza -a --color=always --group-directories-first --icons' # all files and dirs
-alias ll='eza -l --color=always --group-directories-first --icons' # long format
+alias ll='eza -lh --color=always --group-directories-first --icons' # long format
 alias lt='eza -aT --color=always --group-directories-first --icons' # tree listing
 alias l.="eza -a | grep -e '^\.'" # show only dotfiles
 alias ls='eza -aG --color=always --icons=always'
 
 # Common use
-alias grubup="sudo grub-mkconfig -o /boot/grub/grub.cfg"
+alias grubup="sudo grub-mkconfig -o /boot/efi/grub/grub.cfg"
+alias mkinitup="sudo mkinitcpio -P"
 alias fixpacman="sudo rm /var/lib/pacman/db.lck"
 alias tarnow='tar -acf '
 alias untar='tar -zxvf '
@@ -55,7 +62,7 @@ alias big="expac -H M '%m\t%n' | sort -h | nl" # Sort installed packages accordi
 alias gitpkg='pacman -Q | grep -i "\-git" | wc -l' # List amount of -git packages
 
 # Get fastest mirrors
-alias rmirrors='sudo cachyos-rate-mirrors --save /etc/pacman.d/mirrorlist arch && sudo cachyos-rate-mirrors --save /etc/pacman.d/cachyos-mirrorlist cachyos'
+alias rmirrors='sudo cachyos-rate-mirrors'
 
 # Help people new to Arch
 alias tb='nc termbin.com 9999'
@@ -74,7 +81,6 @@ alias list-users='loginctl list-users'
 alias em='emacs doom -nw'
 alias se='sudoedit'
 alias vcat='vimcat'
-alias cat='bat'
 alias cls='clear'
 alias clsls='clear && ls'
 alias clslsl='clear && ls'
@@ -94,6 +100,7 @@ alias chtm='chatterm'
 alias do='disown'
 alias mount-samba="sudo mount -t cifs -o uid=1000,gid=1000 //192.168.0.101/files /mnt/files"
 alias feh='feh --geometry 800x600 --auto-zoom --scale-down "$argv"'
+alias nmsg='noctalia msg'
 
 ## File & Directory
 alias sl='ls'
@@ -155,14 +162,14 @@ alias yaupd='yay -Sy'
 alias parin='paru -Sy'
 alias parupg='paru -Syu'
 alias pupg='paru -Syu --noconfirm --combinedupgrade'
-alias pms='pacseek'
+alias pms='pacseek -m'
 
 # Pacman others
 alias pkglist='pacman -Qs --color=always | less -R'
 alias pacman-fzf-local="pacman -Qq | fzf --preview 'pacman -Qil {}' --layout=reverse --bind 'enter:execute(pacman -Qil {} | less)'"
 alias pacman-fzf-remote="pacman -Slq | fzf --preview 'pacman -Si {}' --layout=reverse"
 alias paclocss='pacman -Qs --color=always | less -R'
-alias pacloc='pacman -Qi | grep -E "Название | Описание" | less'
+alias pacloc='pacman -Qi | grep -E "Name|Description" | less'
 alias forceupdate='sudo pacman -Syyu'
 alias update='sudo pacman -Syu'
 alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
@@ -179,7 +186,13 @@ alias yay-proxy='http_proxy="http://127.0.0.1:12334" https_proxy="http://127.0.0
 alias proxy='http_proxy="http://127.0.0.1:12334" https_proxy="http://127.0.0.1:12334" '
 alias nmtui='$HOME/bin/others/nmtui'
 alias bt='bluetui'
+
 # System
+alias vps='vectis profile powersave'
+alias vpf='vectis profile performance'
+alias vgi='vectis gpu integrated -f'
+alias vgh='vectis gpu hybrid -f'
+alias vss='vectis status'
 alias sctl='sudo systemctl'
 alias stop='sudo systemctl stop'
 alias start='sudo systemctl start'
@@ -190,8 +203,6 @@ alias sstatus='sudo systemctl status'
 alias dmesgg='dmesg --human --follow-new --decode --kernel'
 alias lsblkk='lsblk -o NAME,FSTYPE,PARTLABEL,LABEL,MOUNTPOINT,TYPE,TRAN,SIZE,MODEL,VENDOR'
 alias tlog='tail -f /var/log/syslog || journalctl'
-alias drop-caches 'echo 3 | sudo tee /proc/sys/vm/drop_caches'
-alias swapr 'sudo swapoff -a && sudo swapon -a'
 ## Display critical errors
 alias syslog_emerg="sudo dmesg --level=emerg,alert,crit"
 ## Output common errors
@@ -202,12 +213,9 @@ alias xlog='grep "(EE)\|(WW)\|error\|failed" ~/.local/share/xorg/Xorg.0.log'
 alias vacuum="journalctl --vacuum-size=100M"
 ## Make all journal files contain no data older than 2 weeks
 alias vacuum_time="journalctl --vacuum-time=2weeks"
-alias turbo0='sudo cpupower frequency-set -u 2000MHz'
-alias turbo1='sudo cpupower frequency-set -u 2501MHz'
 
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /home/black/.lmstudio/bin
-# End of LM Studio CLI section
+end
 
-# Set vim as default system editor
-set -Ux SYSTEMD_EDITOR nvim # или vim
+# QODER_DISPATCHER_PATH v1
+fish_add_path -p -m $HOME/.qoder/entry
+# END QODER_DISPATCHER_PATH v1

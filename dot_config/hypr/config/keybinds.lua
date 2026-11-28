@@ -36,9 +36,9 @@ hl.bind(M .. " + KP_Home", hl.dsp.exit(), { description = "Exit session" })
 -- ============================================================
 
 hl.bind(S .. " + S", hl.dsp.exec_cmd(v.scr_area), { description = "Screenshot area" })
-hl.bind("PAUSE", hl.dsp.exec_cmd(v.scr_full), { description = "Screenshot fullscreen" })
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(v.record .. " area"), { description = "Record area" })
-hl.bind("PRINT", hl.dsp.exec_cmd(v.record .. " toggle"), { description = "Record toggle" })
+hl.bind("PRINT", hl.dsp.exec_cmd(v.scr_full), { description = "Screenshot fullscreen" })
+hl.bind("SHIFT + PAUSE", hl.dsp.exec_cmd(v.record .. " area"), { description = "Record area" })
+hl.bind("PAUSE", hl.dsp.exec_cmd(v.record .. " toggle"), { description = "Record toggle" })
 
 -- ============================================================
 -- 4. Window Actions
@@ -224,17 +224,3 @@ hl.bind(
 
 -- Right hand
 hl.bind(M .. " + F6", hl.dsp.exec_cmd(v.backlightctl .. " up"), { locked = true, description = "Brightness up" })
-hl.bind(M .. " + F5", hl.dsp.exec_cmd(v.backlightctl .. " down"), { locked = true, description = "Brightness down" })
-hl.bind(M .. " + F7", hl.dsp.exec_cmd(v.backlightctl .. " saver"), { locked = true, description = "Brightness saver" })
-
-hl.bind(
-	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd(v.backlightctl .. " up"),
-	{ locked = true, description = "Brightness up" }
-)
-hl.bind(
-	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd(v.backlightctl .. " down"),
-	{ locked = true, description = "Brightness down" }
-)
-hl.bind("XF86ScreenSaver", hl.dsp.exec_cmd(v.backlightctl .. " saver"), { locked = true, description = "Screen Saver" })

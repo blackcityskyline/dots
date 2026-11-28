@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore internal mic gain after PipeWire grabs the ALC270 card
+# ACP при инициализации карты ставит Mic Boost и Capture в максимум (+66 dB),
+# из-за чего встроенный мик шипит и клиппит. Возвращаем вменяемый гейн.
+After=pipewire.service
+PartOf=pipewire.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/bash -c 'for i in {1..60}; do pactl list short sources 2>/dev/null | grep -q "alsa_input.pci-0000_00_1b.0" && break; sleep 0.25; done; for i in {1..30}; do amixer -c 0 sset "Mic Boost" 0 >/dev/null 2>&1; amixer -c 0 sset Capture 75%% >/dev/null 2>&1; sleep 0.5; amixer -c 0 sget "Mic Boost" | grep -q "Front Left: 0 " && exit 0; done; exit 1'
+
+[Install]
+WantedBy=pipewire.service

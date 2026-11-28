@@ -82,8 +82,13 @@ apps = [
 ]
 # Launcher layer surfaces
 layers         = ["rofi", "wofi"]
-layer_contains = ["launcher", "runner", "vicinae"]
+layer_contains = ["launcher", "runner", "vicinae" ]
 
 # [[force_layout.rules]]
 # layout = "ru"
 # apps   = ["discord", "org.telegram.*"]
+
+# ── Correct (manual wrong-layout correction) ──────────────────────────────
+[correct]
+target = "ru"
+max_buffer = 200

@@ -2,31 +2,22 @@
 -- Layer rules
 -- ===========================================
 
--- Noctalia Shell
 hl.layer_rule({
-	match = { namespace = "^(noctalia-dock|snappy-switcher|noctalia-panel)" },
+	name = "shell",
+	match = { namespace = ".*(capsule-panel|capsule-settings|noctalia|dms).*" },
+	-- no_anim = true,
+	ignore_alpha = 0.1,
 	blur = true,
-	ignore_alpha = 0.5,
+	blur_popups = true,
 })
 
+-- Launchers — blur (alternation inside one wildcard pair)
 hl.layer_rule({
-	match = { namespace = "^(.*noctalia-bar.*)" },
-	blur = true,
+	name = "launchers",
+	match = { namespace = ".*(rofi|wofi|hyprpicker|vicinae).*" },
 	ignore_alpha = 0.5,
-})
-
--- Waybar — no blur
-hl.layer_rule({
-	match = { namespace = "^(waybar)$" },
-	blur = false,
-	ignore_alpha = 0.2,
-})
-
--- Launchers — blur
-hl.layer_rule({
-	match = { namespace = "^(rofi|wofi|swayosd|.*vicinae.*)" },
 	blur = true,
-	ignore_alpha = 0.5,
+	blur_popups = true,
 })
 
 -- Hyprbars
@@ -51,10 +42,32 @@ hl.layer_rule({
 	xray = false,
 })
 
--- Swaync
 hl.layer_rule({
-	match = { namespace = "^(.*swaync*.|.*notification*.)" },
+	name = "skwd-wall-picker",
+	match = { namespace = ".*(skwd-wall).*" },
 	blur = true,
+	blur_popups = true,
 	ignore_alpha = 0.5,
-	animation = "slide top",
+})
+
+-- Skwd wallpaper renderers — this IS the wallpaper, never blur it.
+-- skwd-wall-vk is the transition renderer (separate surface spawned on every
+-- apply), so it needs the same rule. no_anim only kills the fade-out snapshot:
+-- the pop-in style comes from the `animation` rule (layersIn = popin in the
+-- active preset), hence animation = "fade".
+hl.layer_rule({
+	name = "skwd-paper",
+	match = { namespace = ".*(skwd-paper|skwd-paper-stationary|skwd-wall-vk).*" },
+	blur = false,
+	no_anim = true,
+	animation = "fade",
+})
+
+-- Region selector (slurp) — never pop in, and no fade-out snapshot: grim runs
+-- right after slurp exits and would capture the fading overlay.
+hl.layer_rule({
+	name = "screenshot-select",
+	match = { namespace = "^(selection|slurp)$" },
+	no_anim = true,
+	animation = "fade",
 })

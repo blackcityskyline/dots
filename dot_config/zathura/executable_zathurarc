@@ -6,6 +6,6 @@ set selection-clipboard "clipboard"
 #
 set adjust-open width
 set recolor true
-
-include noctaliarc
+map i index
+include dchrc
 
