@@ -1,0 +1,33 @@
+{
+  "name": "trading-system",
+  "description": "Personal trading system: RSI, MA, Order Blocks, Engulfing, PA patterns, FVG, Fractals, Top-down analysis",
+  "indicators": ["RSI", "MA"],
+  "patterns": ["Order Blocks", "Engulfing", "PA candlestick patterns", "FVG", "Fractal removal/testing"],
+  "analysis": "Top-down",
+  "timeframes": {
+    "swing": {
+      "primary": ["month", "week", "day"],
+      "entry": ["day", "4h"],
+      "risk": "1%"
+    },
+    "intraday": {
+      "primary": ["week", "day", "4h"],
+      "entry": ["4h", "1h"],
+      "risk": "0.5%"
+    },
+    "scalp": {
+      "primary": ["day", "1h", "m15"],
+      "entry": ["m15"],
+      "risk": "0.5%"
+    }
+  },
+  "entry_rules": [
+    "Top-down alignment across timeframes",
+    "Order block or engulfing pattern at key level",
+    "RSI divergence or extreme",
+    "MA dynamic support/resistance",
+    "FVG as magnet/target",
+    "Fractal break and retest",
+    "Multiple confluence factors required"
+  ]
+}
