@@ -98,7 +98,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	match = { class = ".*(dev.noctalia|dev.duxlabs.shell|com.shellyorg.shelly).*" },
+	match = { class = ".*(dev.noctalia|dev.duxlabs.shell|dev.duxlabs.edit|com.shellyorg.shelly).*" },
 	float = false,
 	-- move = { 230, 100 }
 	-- size = { 900, 550 }

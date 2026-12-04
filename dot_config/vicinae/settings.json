@@ -366,7 +366,9 @@
          "preferences": {
             "player": "mpv",
             "playerArgs": "",
-            "playerWindow": false
+            "playerWindow": false,
+            "downloadDir": "~/Music/Monochrome",
+            "podcastKey": ""
          }
       },
       "@black/player-pilot": {

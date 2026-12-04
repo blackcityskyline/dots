@@ -39,7 +39,6 @@ hl.on("hyprland.start", function()
 	-- Apps and utilities
 	hl.exec_cmd(home .. "/dev/me/twtv/twtv-notify")
 	hl.exec_cmd(home .. "/.local/bin/greeting daemon")
-	hl.exec_cmd("pypr")
 	hl.exec_cmd("sh -c 'sleep 2 && sudo /usr/bin/plymouth quit'")
 
 	-- hl.exec_cmd("waybar")

@@ -36,8 +36,8 @@ require("config/plugins")
 -- Keybindings
 require("config/keybinds")
 
--- Pyprland Keybindings
-require("config/pypr")
+-- Pyprland Keybindings (native, see config/wm.lua)
+require("config/wm")
 
 -- Gestures
 require("config/gestures")

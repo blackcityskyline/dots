@@ -11,3 +11,6 @@ etc
 
 # graphify: локальная база, не dotfile
 graphify-out
+
+# hyprcapture build artifacts
+dot_config/hypr/plugins/hyprcapture

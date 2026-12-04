@@ -7,3 +7,8 @@
 *.so
 # graphify knowledge graph (local, rebuilt by git hooks)
 graphify-out/
+
+*.backup*
+
+# hyprcapture build artifacts (large binaries)
+dot_config/hypr/plugins/hyprcapture/

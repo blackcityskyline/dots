@@ -39,13 +39,13 @@ hl.bind(
 hl.bind(A .. " + grave", hl.dsp.exec_cmd(ipc .. " window-switcher"), { description = "Noctalia Screen Toolkit" })
 
 -- Right hand
-hl.bind(M .. " + M", hl.dsp.exec_cmd(ipc .. " settings-open"), { description = "Noctalia Settings" })
-hl.bind(M .. " + P", hl.dsp.exec_cmd(ipc .. " panel-toggle session"), { description = "Noctalia Session Menu" })
-hl.bind(
-	M .. " + period",
-	hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"),
-	{ description = "Noctalia Control Center" }
-)
+-- hl.bind(M .. " + M", hl.dsp.exec_cmd(ipc .. " settings-open"), { description = "Noctalia Settings" })
+-- hl.bind(M .. " + P", hl.dsp.exec_cmd(ipc .. " panel-toggle session"), { description = "Noctalia Session Menu" })
+-- hl.bind(
+-- 	M .. " + period",
+-- 	hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"),
+-- 	{ description = "Noctalia Control Center" }
+-- )
 hl.bind("mouse:274", hl.dsp.exec_cmd(ipc .. " panel-toggle tray-drawer"), { description = "Noctalia Tray Drawer" })
 
 -- ===============
@@ -70,9 +70,9 @@ hl.bind(
 )
 
 -- Right hand
-hl.bind(
-	M .. " + K",
-	hl.dsp.exec_cmd("vicinae 'vicinae://launch/@black/player-pilot/player-pilot'"),
-	{ description = "Vicinae Player Pilot" }
-)
-hl.bind(M .. " + L", hl.dsp.exec_cmd("vicinae toggle"), { description = "Vicinae Toggle" })
+-- hl.bind(
+-- 	M .. " + K",
+-- 	hl.dsp.exec_cmd("vicinae 'vicinae://launch/@black/player-pilot/player-pilot'"),
+-- 	{ description = "Vicinae Player Pilot" }
+-- )
+-- hl.bind(M .. " + L", hl.dsp.exec_cmd("vicinae toggle"), { description = "Vicinae Toggle" })

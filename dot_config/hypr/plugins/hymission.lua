@@ -38,9 +38,9 @@ hl.bind("SUPER + grave", function()
 	hl.plugin.hymission.toggle("onlycurrentworkspace")
 end)
 
-hl.bind("Menu + comma", function()
-	hl.plugin.hymission.toggle("onlycurrentworkspace")
-end)
+-- hl.bind("Menu + comma", function()
+-- 	hl.plugin.hymission.toggle("onlycurrentworkspace")
+-- end)
 
 hl.bind("SUPER + Escape", function()
 	hl.plugin.hymission.toggle("forceall")

@@ -29,7 +29,7 @@ hl.bind(A .. " + Space", hl.dsp.exec_cmd("hyprxkb correct"), { description = "Fi
 hl.bind("switch:[Lid Switch]", hl.dsp.exec_cmd("notify-send lid"), { locked = true, description = "Lid switch" })
 
 -- Right hand
-hl.bind(M .. " + KP_Home", hl.dsp.exit(), { description = "Exit session" })
+-- hl.bind(M .. " + KP_Home", hl.dsp.exit(), { description = "Exit session" })
 
 -- ============================================================
 -- 3. Screenshots / Screencasts
@@ -51,7 +51,7 @@ hl.bind(SC .. " + F", hl.dsp.exec_cmd(v.float_toggle), { description = "Toggle f
 hl.bind(S .. " + P", hl.dsp.window.pseudo(), { description = "Pseudo tiling" })
 
 -- Right hand
-hl.bind(M .. " + bracketleft", hl.dsp.window.close(), { description = "Close window" })
+-- hl.bind(M .. " + bracketleft", hl.dsp.window.close(), { description = "Close window" })
 
 -- ============================================================
 -- 5. Window Focus
@@ -167,9 +167,9 @@ hl.bind(S .. " + F3", hl.dsp.focus({ workspace = "emptyn" }), { description = "F
 -- hl.bind(S .. " + F4", hl.dsp.focus({ workspace = "previous" }), { description = "Previous workspace" })
 
 -- Right hand
-hl.bind(M .. " + apostrophe", hl.dsp.focus({ workspace = "e+1" }), { description = "Next workspace" })
-hl.bind(M .. " + semicolon", hl.dsp.focus({ workspace = "e-1" }), { description = "Previous workspace" })
-hl.bind(M .. " + bracketright", hl.dsp.focus({ workspace = "emptyn" }), { description = "First empty workspace" })
+-- hl.bind(M .. " + apostrophe", hl.dsp.focus({ workspace = "e+1" }), { description = "Next workspace" })
+-- hl.bind(M .. " + semicolon", hl.dsp.focus({ workspace = "e-1" }), { description = "Previous workspace" })
+-- hl.bind(M .. " + bracketright", hl.dsp.focus({ workspace = "emptyn" }), { description = "First empty workspace" })
 
 -- ============================================================
 -- 12. Special Workspaces
@@ -223,4 +223,4 @@ hl.bind(
 -- ============================================================
 
 -- Right hand
-hl.bind(M .. " + F6", hl.dsp.exec_cmd(v.backlightctl .. " up"), { locked = true, description = "Brightness up" })
+-- hl.bind(M .. " + F6", hl.dsp.exec_cmd(v.backlightctl .. " up"), { locked = true, description = "Brightness up" })

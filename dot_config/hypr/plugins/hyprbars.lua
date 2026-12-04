@@ -56,7 +56,7 @@ hl.plugin.hyprbars.add_button({
 	fg_color = c.on_surface,
 	size = 13,
 	icon = "−",
-	action = "exec pypr-client layout_center toggle",
+	action = "exec hyprctl eval 'hyprwm.centered_toggle()'",
 })
 
 hl.plugin.hyprbars.add_button({
@@ -64,7 +64,7 @@ hl.plugin.hyprbars.add_button({
 	fg_color = c.outline,
 	size = 13,
 	icon = "+",
-	action = "exec pypr-client layout_center next",
+	action = "exec hyprctl eval 'hyprwm.centered_next()'",
 })
 
 function apply_no_bar_to_classes(classes)

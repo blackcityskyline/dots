@@ -39,7 +39,7 @@ application/vnd.oasis.opendocument.presentation=dev.duxlabs.files.desktop;
 application/vnd.openxmlformats-officedocument.presentationml.presentation=dev.duxlabs.files.desktop;
 audio/x-mpegurl=mpv.desktop;
 text/x-lua=dev.zed.Zed.desktop;
-application/json=dev.zed.Zed.desktop;
+application/json=dev.duxlabs.edit.desktop;dev.zed.Zed.desktop;
 application/pdf=org.gnome.Papers.desktop;
 image/svg+xml=ai.storyteller.figcraft.desktop;
 
