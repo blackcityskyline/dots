@@ -1,0 +1,567 @@
+{
+  "wallhavenCarousel": {
+    "enabled": true,
+    "tags": {
+      "wallhaven-0jy5om.jpg": [
+        "church",
+        "mist",
+        "Russia",
+        "architecture"
+      ],
+      "wallhaven-0qvkz5.webp": [
+        "planet",
+        "colorful",
+        "space",
+        "space art",
+        "digital art",
+        "Starkiteckt"
+      ],
+      "wallhaven-0w1mlp.webp": [
+        "abstract",
+        "minimalism",
+        "eclipse ",
+        "space art",
+        "black background",
+        "dark",
+        "black",
+        "artwork"
+      ],
+      "wallhaven-1q2qy1.jpg": [
+        "landscape",
+        "rocks",
+        "mountains",
+        "nature",
+        "sky",
+        "low light",
+        "clouds",
+        "Matthew Dlr",
+        "sunset glow"
+      ],
+      "wallhaven-1qlj8v.png": [
+        "arch",
+        "Arch Linux",
+        "chrome",
+        "reflection",
+        "black",
+        "white",
+        "RGB",
+        "metal",
+        "reflective",
+        "Linux"
+      ],
+      "wallhaven-21o3m9.webp": [
+        "sheep",
+        "lamb",
+        "green",
+        "grass",
+        "dark",
+        "night",
+        "sad",
+        "rain",
+        "animals",
+        "The Sheep Detectives",
+        "CGI",
+        "ultrawide"
+      ],
+      "wallhaven-282doy.webp": [
+        "abstract",
+        "green",
+        "dark",
+        "shadow",
+        "waves",
+        "closeup",
+        "macro"
+      ],
+      "wallhaven-3lxqk6.jpg": [
+        "color burst",
+        "minimalism",
+        "abstract",
+        "low light",
+        "colorful",
+        "simple background",
+        "digital art"
+      ],
+      "wallhaven-45gw77.webp": [
+        "abstract",
+        "gradient",
+        "texture",
+        "red background",
+        "red"
+      ],
+      "wallhaven-4okl9m.webp": [
+        "water",
+        "sea",
+        "sunset",
+        "photography",
+        "orange sky",
+        "sky",
+        "nature",
+        "sunlight",
+        "Sun",
+        "low light"
+      ],
+      "wallhaven-6drvdq.png": [
+        "operating system",
+        "Linux",
+        "blue",
+        "simple background",
+        "digital art",
+        "Arch Linux",
+        "neon",
+        "wide screen",
+        "centered"
+      ],
+      "wallhaven-721vx3.jpg": [
+        "Big Sur",
+        "macOS",
+        "digital art",
+        "shapes",
+        "abstract"
+      ],
+      "wallhaven-7jr8jv.webp": [
+        "macOS",
+        "MacOS 27",
+        "MacoOS Golden Gate",
+        "abstract",
+        "black",
+        "lines",
+        "low light",
+        "digital art",
+        "simple background"
+      ],
+      "wallhaven-7pr36e.jpg": [
+        "nature",
+        "landscape",
+        "volcano",
+        "lava",
+        "evening",
+        "clouds",
+        "Toby Elliott",
+        "Iceland",
+        "sky",
+        "low light"
+      ],
+      "wallhaven-8g5vd2.webp": [
+        "abstract",
+        "digital art",
+        "minimalism",
+        "gradient",
+        "purple",
+        "blue",
+        "pink",
+        "dark",
+        "wavy",
+        "curved",
+        "soft gradient ",
+        "waves"
+      ],
+      "wallhaven-8ogv6k.jpg": [
+        "Apple Inc.",
+        "macOS",
+        "macOS Big Sur",
+        "iMac",
+        "abstract"
+      ],
+      "wallhaven-d6pljo.webp": [
+        "Microsoft",
+        "abstract",
+        "blue",
+        "simple background",
+        "minimalism"
+      ],
+      "wallhaven-d6r72g.jpg": [
+        "Jonathan Curry",
+        "photography",
+        "urban",
+        "building",
+        "architecture",
+        "night",
+        "modern",
+        "muted",
+        "window",
+        "sky",
+        "low light",
+        "road sign"
+      ],
+      "wallhaven-d86edj.jpg": [
+        "Pixiv",
+        "ultrawide",
+        "Gracile",
+        "nature",
+        "sky",
+        "crescent moon",
+        "clouds",
+        "sunlight",
+        "landscape",
+        "digital art",
+        "Moon",
+        "sunset glow"
+      ],
+      "wallhaven-eo9dol.webp": [
+        "landscape",
+        "night",
+        "volcano",
+        "eruption",
+        "red",
+        "low light"
+      ],
+      "wallhaven-jer98y.jpg": [
+        "Jonathan Curry",
+        "macro",
+        "nature",
+        "leaves",
+        "plants",
+        "photography",
+        "simple background",
+        "closeup",
+        "depth of field"
+      ],
+      "wallhaven-k79e8m.webp": [
+        "freebsd",
+        "bsd",
+        "Unix",
+        "Doom (game)",
+        "demon",
+        "black background",
+        "operating system"
+      ],
+      "wallhaven-k7jv31.webp": [
+        "Iceland",
+        "Fagradalsfjall",
+        "landscape",
+        "lava"
+      ],
+      "wallhaven-k82231.webp": [
+        "Aluminium OS",
+        "Android (operating system)",
+        "abstract",
+        "colorful",
+        "simple background",
+        "dark",
+        "blue background",
+        "digital art"
+      ],
+      "wallhaven-k8ldjq.jpg": [
+        "simple background",
+        "glass",
+        "green",
+        "gradient",
+        "blurred",
+        "digital art",
+        "modern",
+        "closeup"
+      ],
+      "wallhaven-lqd78l.webp": [
+        "Trollstigen",
+        "mist",
+        "mountains",
+        "blue",
+        "night",
+        "lights",
+        "Europe",
+        "Tourism",
+        "Norway"
+      ],
+      "wallhaven-m35819.jpg": [
+        "Brynjar Agustsson",
+        "Iceland",
+        "volcano",
+        "top view",
+        "lava"
+      ],
+      "wallhaven-m9wem1.webp": [
+        "architecture",
+        "building",
+        "Tom Leighton",
+        "dark",
+        "old building",
+        "arch",
+        "Macau",
+        "window",
+        "low light"
+      ],
+      "wallhaven-nrwr37.webp": [
+        "road",
+        "night",
+        "lights",
+        "Norway",
+        "mountains",
+        "landscape",
+        "long exposure",
+        "hairpin turns",
+        "nordic landscapes",
+        "Trollstigen",
+        "low light"
+      ],
+      "wallhaven-odz9op.jpg": [
+        "vik",
+        "Iceland",
+        "landscape",
+        "sea",
+        "aerial view",
+        "black sand"
+      ],
+      "wallhaven-oxjqml.jpg": [
+        "architecture",
+        "modern",
+        "contemporary",
+        "twist by bjarke ingels group"
+      ],
+      "wallhaven-p9p59j.webp": [
+        "CGI",
+        "red",
+        "waves",
+        "abstract",
+        "3D Abstract",
+        "simple background",
+        "dark",
+        "digital art"
+      ],
+      "wallhaven-vgq6qp.webp": [
+        "volcano",
+        "lava",
+        "fiery",
+        "fire",
+        "nature",
+        "dark"
+      ],
+      "wallhaven-vp96kl.jpg": [
+        "Moon",
+        "sea",
+        "night",
+        "dark",
+        "full moon",
+        "sky",
+        "moonlight",
+        "nature",
+        "drawing"
+      ],
+      "wallhaven-vpdx88.webp": [
+        "orange",
+        "digital art",
+        "abstract",
+        "3D Abstract",
+        "Blender",
+        "ultrawide",
+        "simple background"
+      ],
+      "wallhaven-vpeq6l.webp": [
+        "ArtStation",
+        "spacescapes",
+        "galaxy",
+        "space",
+        "stars",
+        "ultrawide",
+        "wide angle",
+        "wide screen",
+        "digital art",
+        "pink light",
+        "watermarked",
+        "artwork"
+      ],
+      "wallhaven-vqjprl.webp": [
+        "nature",
+        "landscape",
+        "volcano",
+        "eruption",
+        "lava",
+        "Iceland",
+        "clear sky",
+        "overcast",
+        "sky"
+      ],
+      "wallhaven-vqojj8.webp": [
+        "night",
+        "digital art",
+        "evening",
+        "LoFi",
+        "silhouette",
+        "peaceful",
+        "suburb",
+        "simple background",
+        "minimalism",
+        "cats"
+      ],
+      "wallhaven-x6w8zv.jpg": [
+        "MacOS Ventura",
+        "Apple Inc.",
+        "digital art"
+      ],
+      "wallhaven-xe9y8l.png": [
+        "freebsd",
+        "operating system",
+        "beastie",
+        "black background",
+        "simple background",
+        "horns",
+        "demon",
+        "pitch fork",
+        "demon tail",
+        "red skin"
+      ],
+      "wallhaven-yq9eex.webp": [
+        "misterXCV",
+        "abstract",
+        "building",
+        "low-angle",
+        "fog",
+        "low light",
+        "red",
+        "glowing",
+        "digital art",
+        "CGI",
+        "architecture"
+      ],
+      "wallhaven-z8p73o.jpg": [
+        "Apple Inc.",
+        "macOS",
+        "macOS Big Sur",
+        "iMac",
+        "abstract",
+        "digital art"
+      ],
+      "wallhaven-zmxx9w.jpg": [
+        "Vladimir Putin",
+        "Russia",
+        "monochrome",
+        "horse farm",
+        "horse",
+        "shirtless",
+        "sunglasses",
+        "presidents",
+        "propaganda",
+        "political figure",
+        "men",
+        "glasses"
+      ]
+    }
+  },
+  "dmsProfiles": {
+    "enabled": false
+  },
+  "lastfmScrobbler": {
+    "enabled": false,
+    "apiKey": "b26af1756c845efd351e1dcd38782a62",
+    "apiSecret": "d9a0760719ba0dbb631a4e53989ca2ec",
+    "sessionKey": "jj4dku2EAjxX65gxT0MNsbzifBxlyB_T",
+    "username": "averageenj0yer",
+    "playerWhitelist": "spotify, mpd, cider, audacious, strawberry, clementine, rhythmbox, lollypop, chrome, firefox, chromium"
+  },
+  "dankHooks": {
+    "enabled": true,
+    "wallpaperPath": "/home/black/bin/dch",
+    "dankHooksStarted": "/home/black/bin/dch"
+  },
+  "dankSession": {
+    "enabled": true,
+    "autoCapture": false,
+    "captureTitles": true
+  },
+  "shazam": {
+    "enabled": true
+  },
+  "dankTodo": {
+    "enabled": true
+  },
+  "smartTimer": {
+    "enabled": true,
+    "noTrigger": true
+  },
+  "displayProfileManager": {
+    "enabled": false
+  },
+  "shellyUpdater": {
+    "enabled": false
+  },
+  "mihomoVpn": {
+    "enabled": true,
+    "visibleGroups": [
+      "GLOBAL",
+      "PROXY",
+      "VLESS-SELECT"
+    ],
+    "barDisplayMode": "icon"
+  },
+  "storageMonitor": {
+    "enabled": true
+  },
+  "clipboardPlus": {
+    "enabled": false
+  },
+  "cursorHighlight": {
+    "enabled": true,
+    "pollRate": 60,
+    "style": "ring",
+    "ringSize": 50,
+    "ringThickness": 3
+  },
+  "dankObsidian": {
+    "enabled": false,
+    "trigger": "obs"
+  },
+  "colorPickerDms": {
+    "enabled": true
+  },
+  "localServices": {
+    "enabled": false,
+    "exactWatches": ""
+  },
+  "portWatch": {
+    "enabled": true
+  },
+  "audioOutputMonitor": {
+    "enabled": false
+  },
+  "dankLauncherKeys": {
+    "enabled": true
+  },
+  "displayOutput": {
+    "enabled": false
+  },
+  "barDropdown": {
+    "enabled": true
+  },
+  "tabsLauncher": {
+    "enabled": false,
+    "trigger": "bro"
+  },
+  "alarmClock": {
+    "enabled": false
+  },
+  "bitwarden": {
+    "enabled": false
+  },
+  "zerotierManager": {
+    "enabled": false
+  },
+  "fdSearch": {
+    "enabled": true
+  },
+  "obsidianSearch": {
+    "enabled": true
+  },
+  "virtualKeyboard": {
+    "enabled": false
+  },
+  "screenkey": {
+    "enabled": false,
+    "keycapStyle": "default",
+    "showModifierStatus": true,
+    "showOnlyModifiers": true,
+    "showNormalKeys": true,
+    "showMouseClicks": true
+  },
+  "wallpaperCarousel": {
+    "enabled": true
+  },
+  "hiddenBar": {
+    "enabled": true,
+    "usePopout": false
+  },
+  "typingSounds": {
+    "enabled": false,
+    "mouseEnabled": true,
+    "selectedPackPath": "/home/black/.config/dms/plugins/typingSounds/soundpacks/eg-oreo",
+    "volume": 56
+  }
+}
