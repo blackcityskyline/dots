@@ -1,0 +1,66 @@
+browser_visibility = "hidden"
+browser_priority = [
+    "helium",
+    "brave",
+    "chrome",
+    "chromium",
+]
+torrserver_url = "http://127.0.0.1:8090"
+enable_torrserver = true
+torrserver_path = ""
+torrserver_data_dir = ""
+bridge_port = 14141
+cookie_file = "/home/black/.config/doris/cookies.txt"
+theme_name = "dch"
+theme_background = false
+truecolor = true
+false_tty = false
+vim_keys = true
+disable_mouse = false
+disable_presets = false
+presets = [
+    "1,3|4",
+    "1,2,3,4",
+    "1,3",
+    "1,2",
+]
+preset_index = 0
+show_boxes = true
+update_ms = 1000
+rounded_corners = true
+terminal_sync = true
+graph_symbol = "braille"
+save_config_on_exit = false
+welcome_enabled = true
+welcome_template = "doris"
+welcome_frame_ms = 90
+welcome_duration_ms = 1600
+welcome_text = "Welcome to Doris"
+known_sources = [
+    "rutracker",
+    "rutor",
+    "yts",
+    "tpb",
+    "subsplease",
+    "nyaa",
+    "ext",
+    "nnmclub",
+    "1337x",
+    "torentino",
+]
+close_browser_on_exit = true
+save_cookies = true
+save_credentials = true
+enabled_sources = [
+    "rutor",
+    "rutracker",
+    "nnmclub",
+]
+transmission_url = "http://127.0.0.1:9094"
+file_manager = "auto"
+download_enabled = true
+download_dir_mode = "default"
+download_dir_custom_1 = ""
+download_dir_custom_2 = ""
+download_dir_custom_3 = ""
+close_torrent_core_on_exit = true
