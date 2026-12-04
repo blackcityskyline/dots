@@ -1,0 +1,50 @@
+power_backend = "auto"
+
+[tdp]
+enabled = false
+hard_lock = false
+
+[gpu]
+backend = "auto"
+
+[conflicts]
+watch_services = [
+    "supergfxd.service",
+    "optimus-manager.service",
+    "bumblebeed.service",
+]
+
+[ppd_compat]
+enabled = true
+
+[freq]
+powersave = 1500
+balanced = 1600
+performance = 0
+
+[cpu]
+enabled = true
+driver_mode = "passive"
+default_profile = "balanced"
+cpuinfo_max_fallback = 3100
+
+[profiles.powersave]
+igpu_max = 800
+governor = "schedutil"
+min_freq = 0
+epb = 4
+turbo = false
+
+[profiles.balanced]
+igpu_max = 1000
+governor = "schedutil"
+min_freq = 0
+epb = 4
+turbo = false
+
+[profiles.performance]
+igpu_max = 0
+governor = "performance"
+min_freq = 0
+epb = 0
+turbo = true
