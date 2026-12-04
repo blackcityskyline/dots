@@ -1,0 +1,37 @@
+{
+  "producers": {
+    "skwd": {
+      "format": "capsule",
+      "file": "~/.cache/skwd-wall-v2/scheme.json",
+      "engine": "skwd-iris"
+    },
+    "dux": {
+      "format": "dux",
+      "file": "~/.cache/dms/dms-colors.json",
+      "engine": "dms-matugen"
+    },
+    "noctalia": {
+      "format": "noctalia-flat",
+      "file": "~/.cache/dch/noctalia-palette.json",
+      "engine": "noctalia-m3"
+    },
+    "matugen": {
+      "format": "matugen",
+      "file": "~/.cache/dch/matugen-palette.json",
+      "engine": "matugen-m3"
+    }
+  },
+  "participants": {
+    "noctalia": {
+      "dir": "~/.config/noctalia/palettes",
+      "reload": true
+    },
+    "capsule": {
+      "dir": "~/.config/capsule/palettes"
+    },
+    "dux": {},
+    "skwd": {
+      "dir": "~/.cache/skwd-wall-v2"
+    }
+  }
+}
